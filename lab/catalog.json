@@ -1,0 +1,312 @@
+[
+  {
+    "en": "Stone & rock",
+    "groups": [
+      {
+        "en": "Cliffs & outcrops",
+        "items": [
+          { "id": "rock_face", "en": "Rock face" },
+          { "id": "basalt", "en": "Columnar basalt" },
+          { "id": "granite", "en": "Pink granite" },
+          { "id": "limestone", "en": "Chalk cliffs" }
+        ]
+      },
+      {
+        "en": "Sedimentary layers",
+        "items": [
+          { "id": "red_sandstone", "en": "Red sandstone" },
+          { "id": "shale", "en": "Split shale" },
+          { "id": "travertine", "en": "Travertine" },
+          { "id": "slate", "en": "Rain on slate" }
+        ]
+      },
+      {
+        "en": "Mineral surfaces",
+        "items": [
+          { "id": "obsidian", "en": "Obsidian" },
+          { "id": "copper", "en": "Verdigris ore" },
+          { "id": "quartz", "en": "Quartz veins" },
+          { "id": "lichen", "en": "Crustose lichen" }
+        ]
+      }
+    ]
+  },
+  {
+    "en": "Trees & bark",
+    "groups": [
+      {
+        "en": "Broadleaf trees",
+        "items": [
+          { "id": "bark", "en": "Bark" },
+          { "id": "birch", "en": "Paper birch" },
+          { "id": "beech", "en": "Silver beech" },
+          { "id": "cork", "en": "Cork oak" }
+        ]
+      },
+      {
+        "en": "Conifers",
+        "items": [
+          { "id": "cedar", "en": "Red cedar" },
+          { "id": "pine", "en": "Pine scales" },
+          { "id": "spruce", "en": "Mossy spruce" }
+        ]
+      },
+      {
+        "en": "Weathered trunks",
+        "items": [
+          { "id": "charred", "en": "Charred trunk" },
+          { "id": "driftwood", "en": "Driftwood" },
+          { "id": "willow", "en": "Old willow" }
+        ]
+      }
+    ]
+  },
+  {
+    "en": "Soil & earth",
+    "groups": [
+      {
+        "en": "Woodland",
+        "items": [
+          { "id": "forest_floor", "en": "Forest floor" },
+          { "id": "humus", "en": "Black humus" },
+          { "id": "mulch", "en": "Dry mulch" }
+        ]
+      },
+      {
+        "en": "Clay & loam",
+        "items": [
+          { "id": "laterite", "en": "Red laterite" },
+          { "id": "loess", "en": "Windblown loess" },
+          { "id": "furrows", "en": "Tilled earth" }
+        ]
+      },
+      {
+        "en": "Wetlands",
+        "items": [
+          { "id": "mud_leaves", "en": "Mud & leaves" },
+          { "id": "peat", "en": "Peat bog" },
+          { "id": "silt", "en": "Tidal silt" }
+        ]
+      }
+    ]
+  },
+  {
+    "en": "Grass & leaves",
+    "groups": [
+      {
+        "en": "Meadows",
+        "items": [
+          { "id": "grass", "en": "Grass" },
+          { "id": "clover", "en": "Clover lawn" },
+          { "id": "steppe", "en": "Dry steppe" },
+          { "id": "frost", "en": "Frosted grass" },
+          { "id": "marsh", "en": "Salt marsh" }
+        ]
+      },
+      {
+        "en": "Leaf litter",
+        "items": [
+          { "id": "leaves", "en": "Leaves" },
+          { "id": "maple", "en": "Crimson maple" },
+          { "id": "ginkgo", "en": "Golden canopy" },
+          { "id": "leaf_mould", "en": "Damp leaf mould" }
+        ]
+      }
+    ]
+  },
+  {
+    "en": "Sand & gravel",
+    "groups": [
+      {
+        "en": "Dunes",
+        "items": [
+          { "id": "sand", "en": "Sand" },
+          { "id": "dunes", "en": "Wind ripples" },
+          { "id": "gypsum", "en": "Gypsum dunes" }
+        ]
+      },
+      {
+        "en": "Shoreline",
+        "items": [
+          { "id": "black_sand", "en": "Black sand" },
+          { "id": "strand", "en": "Tide line" },
+          { "id": "coral", "en": "Coral beach" }
+        ]
+      },
+      {
+        "en": "Stone beds",
+        "items": [
+          { "id": "gravel", "en": "Gravel" },
+          { "id": "scree", "en": "Alpine scree" },
+          { "id": "riverbed", "en": "River pebbles" },
+          { "id": "quarry", "en": "Quarry dust" }
+        ]
+      }
+    ]
+  },
+  {
+    "en": "Snow & ice",
+    "groups": [
+      {
+        "en": "Snow cover",
+        "items": [
+          { "id": "powder_snow", "en": "Powder snow" },
+          { "id": "wind_crust", "en": "Wind-scoured snow" },
+          { "id": "snow_litter", "en": "Snow on fallen leaves" },
+          { "id": "slush", "en": "Roadside slush" }
+        ]
+      },
+      {
+        "en": "Ice & frost",
+        "items": [
+          { "id": "lake_ice", "en": "Cracked lake ice" },
+          { "id": "glacier_ice", "en": "Banded glacier ice" },
+          { "id": "rime_bark", "en": "Rime on bark" },
+          { "id": "frozen_soil", "en": "Frost-heaved soil" }
+        ]
+      }
+    ]
+  },
+  {
+    "en": "Drylands & volcanoes",
+    "groups": [
+      {
+        "en": "Desert floor",
+        "items": [
+          { "id": "cracked_clay", "en": "Sun-cracked clay" },
+          { "id": "salt_pan", "en": "Salt flat" },
+          { "id": "desert_pavement", "en": "Desert pavement" }
+        ]
+      },
+      {
+        "en": "Lava & ash",
+        "items": [
+          { "id": "pumice", "en": "Pumice" },
+          { "id": "lava_flow", "en": "Cooled lava flow" },
+          { "id": "ashfall", "en": "Ash-covered grass" }
+        ]
+      },
+      {
+        "en": "Hot springs",
+        "items": [
+          { "id": "sulfur", "en": "Sulfur crust" },
+          { "id": "iron_spring", "en": "Iron-stained streambed" },
+          { "id": "sinter", "en": "Hot spring sinter" }
+        ]
+      }
+    ]
+  },
+  {
+    "en": "Paths & paving",
+    "groups": [
+      {
+        "en": "Unpaved paths",
+        "items": [
+          { "id": "woodland_trail", "en": "Worn forest trail" },
+          { "id": "mud_ruts", "en": "Rutted mud" }
+        ]
+      },
+      {
+        "en": "Roads & sports surfaces",
+        "items": [
+          { "id": "asphalt", "en": "Coarse asphalt" },
+          { "id": "road_paint", "en": "Worn road paint" },
+          { "id": "rubber_track", "en": "Rubber track" }
+        ]
+      },
+      {
+        "en": "Stone & concrete",
+        "items": [
+          { "id": "flagstone", "en": "Irregular flagstones" },
+          { "id": "washed_concrete", "en": "Exposed aggregate" },
+          { "id": "broom_concrete", "en": "Broom-finished concrete" }
+        ]
+      }
+    ]
+  },
+  {
+    "en": "Walls & plaster",
+    "groups": [
+      {
+        "en": "Earthen walls",
+        "items": [
+          { "id": "rammed_earth", "en": "Rammed earth" },
+          { "id": "straw_clay", "en": "Straw & clay plaster" }
+        ]
+      },
+      {
+        "en": "Wall finishes",
+        "items": [
+          { "id": "roughcast", "en": "Roughcast render" },
+          { "id": "polished_plaster", "en": "Polished plaster" },
+          { "id": "wood_concrete", "en": "Wood-grain concrete" }
+        ]
+      },
+      {
+        "en": "Weathered walls",
+        "items": [
+          { "id": "rain_stains", "en": "Rain-streaked stucco" },
+          { "id": "old_limewash", "en": "Worn limewash" },
+          { "id": "moss_render", "en": "Mossy mortar" }
+        ]
+      }
+    ]
+  },
+  {
+    "en": "Wood, paper & fiber",
+    "groups": [
+      {
+        "en": "Timber",
+        "items": [
+          { "id": "split_wood", "en": "Split timber" },
+          { "id": "sawn_pine", "en": "Rough-sawn pine" },
+          { "id": "oiled_walnut", "en": "Oiled walnut" },
+          { "id": "painted_wood", "en": "Blue-painted timber" }
+        ]
+      },
+      {
+        "en": "Paper",
+        "items": [
+          { "id": "washi", "en": "Handmade washi" },
+          { "id": "leaf_paper", "en": "Paper with pressed leaves" },
+          { "id": "foxed_paper", "en": "Foxed paper" }
+        ]
+      },
+      {
+        "en": "Sheet materials",
+        "items": [
+          { "id": "cork_sheet", "en": "Pressed cork sheet" },
+          { "id": "wool_felt", "en": "Heathered felt" }
+        ]
+      }
+    ]
+  },
+  {
+    "en": "Decorative finishes",
+    "groups": [
+      {
+        "en": "Clay & glaze",
+        "items": [
+          { "id": "terracotta", "en": "Unglazed terracotta" },
+          { "id": "celadon", "en": "Crackled celadon" },
+          { "id": "amber_glaze", "en": "Flowing amber glaze" }
+        ]
+      },
+      {
+        "en": "Decorative flooring",
+        "items": [
+          { "id": "white_marble", "en": "Veined white marble" },
+          { "id": "terrazzo", "en": "Black terrazzo" },
+          { "id": "linoleum", "en": "Marbled linoleum" }
+        ]
+      },
+      {
+        "en": "Paint coatings",
+        "items": [
+          { "id": "orange_peel", "en": "Orange-peel paint" },
+          { "id": "rust_bloom", "en": "Rust-blistered paint" }
+        ]
+      }
+    ]
+  }
+]

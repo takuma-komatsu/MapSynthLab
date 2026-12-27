@@ -1,0 +1,6 @@
+{
+  "en": { "name": "English", "font": "Segoe UI" },
+  "ja": { "name": "日本語", "font": "Yu Gothic UI" },
+  "zh-Hans": { "name": "简体中文", "font": "Microsoft YaHei UI" },
+  "zh-Hant": { "name": "繁體中文", "font": "Microsoft JhengHei UI" }
+}

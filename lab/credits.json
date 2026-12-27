@@ -1,0 +1,207 @@
+{
+  "github": "https://github.com/takuma-komatsu/MapSynthLab",
+  "godot": "https://godotengine.org/",
+  "components": [
+    {
+      "name": "MapSynth Lab",
+      "license": "MIT",
+      "summary": "Material editor by Takuma Komatsu",
+      "links": {
+        "Source code": "https://github.com/takuma-komatsu/MapSynthLab"
+      },
+      "documents": {
+        "MIT": "MapSynthLab.txt"
+      }
+    },
+    {
+      "name": "MapSynth-CSharp",
+      "license": "MPL-2.0",
+      "summary": "A modified C# port of MapSynth by xirtus. The corresponding source, including changes, is available under MPL-2.0.",
+      "links": {
+        "Corresponding source": "https://github.com/takuma-komatsu/MapSynth-CSharp/tree/964011755772766949d45f6d1521e8de83a3e803",
+        "Original MapSynth": "https://github.com/xirtus/Mapsynth/tree/2c8be180657b053fc8b63aac1c7341d3ec8683d2"
+      },
+      "documents": {
+        "MPL-2.0": "MapSynth-CSharp.txt",
+        "Attribution": "NOTICE.txt"
+      }
+    },
+    {
+      "name": "Godot-dn2cpp 4.7.2-dn2cpp.19.5",
+      "license": "MIT",
+      "summary": "Godot Engine and third-party libraries",
+      "links": {
+        "Source code": "https://github.com/takuma-komatsu/godot-dn2cpp/tree/ab9f92f22ebadad15d539189de53e1e35c7a5e66"
+      },
+      "documents": {
+        "MIT": "engine:license",
+        "Component copyrights": "engine:copyright",
+        "Third-party licenses": "engine:licenses"
+      },
+      "windows_links": {
+        "Windows template": "https://github.com/godotengine/godot/tree/ed1daf0bf001b61586d9930840f2f1394092c079"
+      }
+    },
+    {
+      "name": "dn2cpp",
+      "license": "MIT",
+      "summary": "C# to C++ compiler and runtime",
+      "links": {
+        "Source code": "https://github.com/takuma-komatsu/dn2cpp/tree/ddefa488224be2b202e7188b2917b10f57d88d8d"
+      },
+      "documents": {
+        "MIT": "dn2cpp.txt"
+      }
+    },
+    {
+      "name": "Lua-CSharp 0.5.8",
+      "license": "MIT",
+      "summary": "Lua interpreter for recipes",
+      "links": {
+        "Source code": "https://github.com/nuskey8/Lua-CSharp/tree/c735770a21407226cfd1204bbe11a25de27cddf9"
+      },
+      "documents": {
+        "MIT": "Lua-CSharp.txt"
+      }
+    },
+    {
+      "name": ".NET 8.0.34",
+      "license": "MIT",
+      "summary": ".NET libraries and third-party notices",
+      "links": {
+        "Source code": "https://github.com/dotnet/runtime/tree/v8.0.34"
+      },
+      "documents": {
+        "MIT": "dotnet.txt",
+        "Third-party notices": "dotnet-8.txt"
+      }
+    },
+    {
+      "name": ".NET CoreLib 11.0.0",
+      "license": "MIT",
+      "summary": "Core library used by dn2cpp",
+      "links": {
+        "Source code": "https://github.com/dotnet/runtime/tree/v11.0.0"
+      },
+      "documents": {
+        "MIT": "dotnet.txt",
+        "Third-party notices": "dotnet-11.txt"
+      }
+    },
+    {
+      "name": "Boehm–Demers–Weiser GC",
+      "license": "BDWGC",
+      "summary": "Garbage collector based on the Unity fork, modified by dn2cpp",
+      "links": {
+        "Source code": "https://github.com/takuma-komatsu/dn2cpp/tree/ddefa488224be2b202e7188b2917b10f57d88d8d/third_party/bdwgc"
+      },
+      "documents": {
+        "Copyright & Warranty": "BDWGC.txt"
+      }
+    },
+    {
+      "name": "Google Highway 1.4.0",
+      "license": "Apache-2.0 / BSD-3-Clause",
+      "summary": "Vector operations for the runtime",
+      "links": {
+        "Source code": "https://github.com/takuma-komatsu/dn2cpp/tree/ddefa488224be2b202e7188b2917b10f57d88d8d/third_party/highway"
+      },
+      "documents": {
+        "Apache-2.0 / BSD-3-Clause": "Highway.txt"
+      }
+    },
+    {
+      "name": "zlib · DnZlib",
+      "license": "zlib",
+      "summary": "Compression libraries and the C# port",
+      "links": {
+        "Source code": "https://github.com/takuma-komatsu/dn2cpp/tree/ddefa488224be2b202e7188b2917b10f57d88d8d/third_party/zlib",
+        "DnZlib": "https://github.com/takuma-komatsu/dn2cpp/tree/ddefa488224be2b202e7188b2917b10f57d88d8d/internal/DnZlib"
+      },
+      "documents": {
+        "zlib": "zlib.txt",
+        "DnZlib": "DnZlib.txt",
+        "Third-party notices": "DnZlib-notices.txt"
+      }
+    },
+    {
+      "name": "Brotli",
+      "license": "MIT",
+      "summary": "Brotli compression library",
+      "links": {
+        "Source code": "https://github.com/takuma-komatsu/dn2cpp/tree/ddefa488224be2b202e7188b2917b10f57d88d8d/third_party/brotli"
+      },
+      "documents": {
+        "MIT": "Brotli.txt"
+      }
+    },
+    {
+      "name": "Zstandard · DnZstd",
+      "license": "BSD-3-Clause / MIT",
+      "summary": "Compression libraries and the C# port",
+      "links": {
+        "Source code": "https://github.com/takuma-komatsu/dn2cpp/tree/ddefa488224be2b202e7188b2917b10f57d88d8d/third_party/zstd",
+        "DnZstd": "https://github.com/takuma-komatsu/dn2cpp/tree/ddefa488224be2b202e7188b2917b10f57d88d8d/internal/DnZstd"
+      },
+      "documents": {
+        "Zstandard": "Zstandard.txt",
+        "Zstandard · Notices": "Zstandard-notices.txt",
+        "DnZstd": "DnZstd.txt",
+        "DnZstd · Notices": "DnZstd-notices.txt"
+      }
+    },
+    {
+      "name": "Emscripten 6.0.5",
+      "license": "MIT / NCSA",
+      "platform": "web",
+      "summary": "Web runtime, musl and LLVM runtime libraries",
+      "links": {
+        "Source code": "https://github.com/emscripten-core/emscripten/tree/1db513782be24469589d7cb8a1f1834e9a33f271"
+      },
+      "documents": {
+        "Emscripten": "Emscripten.txt",
+        "musl": "musl.txt",
+        "compiler-rt": "compiler-rt.txt",
+        "libc++": "libcxx.txt",
+        "libc++abi": "libcxxabi.txt",
+        "libunwind": "libunwind.txt"
+      }
+    },
+    {
+      "name": "libcurl",
+      "license": "curl",
+      "platform": "windows",
+      "summary": "Windows runtime networking library",
+      "links": {
+        "Source code": "https://github.com/takuma-komatsu/dn2cpp/tree/ddefa488224be2b202e7188b2917b10f57d88d8d/third_party/curl"
+      },
+      "documents": {
+        "curl": "libcurl.txt"
+      }
+    },
+    {
+      "name": "Mbed TLS",
+      "license": "Apache-2.0 / GPL-2.0+",
+      "platform": "windows",
+      "summary": "TLS library for libcurl on Windows",
+      "links": {
+        "Source code": "https://github.com/takuma-komatsu/dn2cpp/tree/ddefa488224be2b202e7188b2917b10f57d88d8d/third_party/mbedtls"
+      },
+      "documents": {
+        "Mbed TLS": "MbedTLS.txt"
+      }
+    },
+    {
+      "name": "nghttp2",
+      "license": "MIT",
+      "platform": "windows",
+      "summary": "HTTP/2 library for libcurl on Windows",
+      "links": {
+        "Source code": "https://github.com/takuma-komatsu/dn2cpp/tree/ddefa488224be2b202e7188b2917b10f57d88d8d/third_party/nghttp2"
+      },
+      "documents": {
+        "MIT": "nghttp2.txt"
+      }
+    }
+  ]
+}

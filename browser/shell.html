@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#101114">
+<title>MapSynth Lab · Material editor</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%23bcf687' d='M16 1 31 9 16 17 1 9ZM1 15l3-2 12 7 12-7 3 2-15 9ZM1 22l3-2 12 7 12-7 3 2-15 9Z'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="lab.css">
+</head>
+<body>
+<header>
+  <div class="brand"><svg viewBox="0 0 36 36" aria-hidden="true"><path fill="currentColor" d="M18 1 35 10 18 19 1 10Z"/><path stroke="currentColor" fill="none" stroke-width="3.6" stroke-linejoin="round" d="m2 17 16 8.5L34 17M2 24.5 18 33l16-8.5"/></svg>MapSynth<span>Lab</span></div>
+  <nav>
+    <label class="select locale" title="Language">
+      <i data-icon="globe"></i><select id="language" aria-label="Language"></select><i data-icon="chevron"></i>
+    </label>
+    <button id="guide" class="quiet" aria-label="API guide" disabled><i data-icon="book"></i><span>API guide</span></button>
+    <div class="anchor">
+      <button id="export" aria-label="Export" class="control" aria-haspopup="true" aria-expanded="false" disabled><i data-icon="download"></i><span>Export</span><i data-icon="chevron"></i></button>
+      <div id="downloads" class="popup" hidden>
+        <button data-export="-1"><i data-icon="layers"></i>All maps + recipe <em>ZIP</em></button>
+        <button data-export="-2"><i data-icon="code"></i>Recipe <em>LUA</em></button>
+        <div class="line"></div>
+        <div id="files"></div>
+      </div>
+    </div>
+  </nav>
+</header>
+<main>
+  <section id="editor" class="panel">
+    <div class="heading">
+      <h1><i data-icon="code"></i>Lua recipe</h1>
+      <div class="tools">
+        <button id="revert" class="quiet square" title="Restore example" aria-label="Restore example" disabled><i data-icon="reset"></i></button>
+        <button class="control" id="preset" title="Browse recipes" aria-haspopup="dialog" aria-controls="library" disabled>
+          <img alt="" hidden><span>Example recipe</span><i data-icon="chevron"></i>
+        </button>
+      </div>
+    </div>
+    <div id="source">
+      <div id="active"></div>
+      <pre id="numbers" aria-hidden="true"></pre>
+      <pre id="syntax" aria-hidden="true"></pre>
+      <textarea spellcheck="false" autocorrect="off" autocomplete="off" autocapitalize="off" wrap="off" aria-label="Lua source" id="code" maxlength="4161" disabled></textarea>
+    </div>
+    <div class="foot">
+      <span id="state" role="status" aria-live="polite">Starting engine</span>
+      <span id="cursor">Ln 1, Col 1</span>
+    </div>
+    <div id="issue" role="alert" hidden></div>
+    <div class="settings">
+      <div class="fields">
+        <label for="seed">Seed</label>
+        <span id="res-label">Resolution</span>
+        <div class="input">
+          <input id="seed" type="text" value="42" maxlength="9" inputmode="numeric" pattern="[0-9]{1,9}" aria-label="Seed">
+          <button id="shuffle" class="quiet square" title="Random seed" aria-label="Random seed"><i data-icon="dice"></i></button>
+        </div>
+        <div id="sizes" class="segmented" role="group" aria-labelledby="res-label">
+          <button>256</button><button aria-pressed="true">512</button><button>1024</button>
+          <button>2048</button>
+        </div>
+      </div>
+      <button id="run" disabled><i data-icon="play"></i><span>Regenerate</span><kbd>Ctrl ↵</kbd></button>
+    </div>
+  </section>
+  <section id="viewer" class="panel" aria-label="Material preview">
+    <canvas id="canvas" tabindex="0" aria-label="Drag to orbit the model or pan a texture. Scroll to zoom the model.">WebGL 2 is required.</canvas>
+    <div class="overlay top">
+      <div class="tools" id="model-tools">
+        <label class="select floating" title="Model">
+          <i id="model-icon" data-icon="sphere"></i>
+          <select id="models" aria-label="Model"></select><i data-icon="chevron"></i>
+        </label>
+        <button class="floating" id="sizing" aria-label="Object size" title="Object size" aria-expanded="false" aria-controls="dimensions">
+          <i data-icon="size"></i><span>Size</span><b>1.0</b>
+        </button>
+        <div class="floating" id="dimensions" role="group" aria-label="Object size" hidden>
+          <label><span>Size</span><input id="object-size" type="range" min="1" max="10" step="0.1" value="1" aria-label="Object size"><output for="object-size">1.0</output></label>
+          <label hidden><span></span><input id="proportion" type="range" min="60" max="140" step="5" value="100"><output for="proportion">100%</output></label>
+          <button id="reset-size" title="Reset size" aria-label="Reset size"><i data-icon="reset"></i><span>Reset size</span></button>
+        </div>
+      </div>
+      <button id="back" class="floating" hidden><i data-icon="back"></i>3D preview</button>
+      <div class="hint"><i data-icon="mouse"></i><span>Drag to orbit · Scroll to zoom</span></div>
+      <div class="tools floating">
+        <button class="square" id="wireframe" aria-label="Wireframe" title="Wireframe" aria-pressed="false"><i data-icon="wireframe"></i></button>
+        <button class="square" id="spin" aria-label="Auto rotate" title="Auto rotate" aria-pressed="false"><i data-icon="orbit"></i></button>
+        <button class="square" id="reset" aria-label="Reset camera" title="Reset camera"><i data-icon="focus"></i></button>
+        <button class="square" id="expand" aria-label="Expand preview" title="Expand preview"><i data-icon="expand"></i></button>
+      </div>
+    </div>
+    <div class="overlay bottom">
+      <button id="parallax" class="floating" aria-pressed="true" aria-label="Parallax" title="Parallax uses the height map for apparent depth. Normal mapping stays on.">
+        <i data-icon="layers"></i><span>Parallax</span><b aria-hidden="true"></b>
+      </button>
+      <div id="height-tools">
+        <button id="height-button" class="floating" aria-expanded="false" aria-controls="height-panel" title="Parallax height">
+          <span>Height</span><b>100%</b>
+        </button>
+        <div id="height-panel" class="floating">
+          <label for="parallax-height">Height</label>
+          <input id="parallax-height" type="range" min="0" max="200" step="5" value="100" aria-label="Parallax height">
+          <output for="parallax-height">100%</output>
+          <button id="reset-height" class="square" title="Reset parallax height" aria-label="Reset parallax height"><i data-icon="reset"></i></button>
+        </div>
+      </div>
+      <button id="lighting" class="floating" aria-label="Lighting" title="Lighting" aria-expanded="false" aria-controls="sun"><i data-icon="sun"></i><span>Light</span></button>
+      <div class="floating" id="sun" role="group" aria-label="Lighting">
+        <label title="Light color"><input type="color" id="color" value="#fff2d9" aria-label="Light color"></label>
+        <label title="Light direction"><i data-icon="sun"></i><span>Angle</span><input type="range" id="light" min="-160" max="160" value="-46" aria-label="Light direction"><output for="light">-46°</output></label>
+        <label title="Light strength"><span>Strength</span><input type="range" id="energy" min="0" max="5" step="0.05" value="2.05" aria-label="Light strength"><output for="energy">2.05</output></label>
+        <button id="relight" class="square" title="Reset light" aria-label="Reset light"><i data-icon="reset"></i></button>
+      </div>
+      <div id="channel" hidden></div>
+      <label class="select floating" title="Texture repeats"><i data-icon="tiles"></i>
+        <select id="tiles" aria-label="Tiling">
+          <option value="1">1×</option><option value="2">2×</option><option value="3">3×</option><option value="4">4×</option>
+        </select><i data-icon="chevron"></i>
+      </label>
+    </div>
+    <div id="veil"><div id="boot"><i data-icon="layers"></i><span>Starting Godot…</span><progress max="100" value="0"></progress></div></div>
+  </section>
+  <section id="outputs" class="panel">
+    <div class="heading">
+      <h2><i data-icon="layers"></i>Texture maps</h2>
+      <div class="metrics"><span id="resolution"></span><time id="time" hidden></time></div>
+    </div>
+    <div id="maps"></div>
+  </section>
+</main>
+<footer>
+  <a id="github" title="MapSynth Lab on GitHub" target="_blank" rel="noopener noreferrer">GitHub<i data-icon="external"></i></a>
+  <a id="godot" title="Visit Godot Engine" target="_blank" rel="noopener noreferrer">Made with Godot<i data-icon="external"></i></a>
+  <button id="credits-button" aria-haspopup="dialog" aria-controls="credits" disabled><i data-icon="info"></i>Credits</button>
+</footer>
+<dialog id="credits" aria-labelledby="credits-title">
+  <div class="heading">
+    <h2 id="credits-title"><i data-icon="info"></i>Credits</h2>
+    <button class="quiet square" id="credits-close" aria-label="Close"><i data-icon="close"></i></button>
+  </div>
+  <section id="credit-index">
+    <h3>Open-source licenses</h3>
+    <div id="credit-list"></div>
+  </section>
+  <section id="credit-detail" aria-labelledby="credit-name" hidden>
+    <button id="credit-back" aria-describedby="credit-name"><i data-icon="back"></i>Back to list</button>
+    <h3 id="credit-name"></h3>
+    <p id="credit-summary"></p>
+    <div id="credit-links"></div>
+    <label class="select control" id="notice-picker">
+      <select id="notice-select" aria-label="License or notice"></select><i data-icon="chevron"></i>
+    </label>
+    <pre id="notice" tabindex="0" role="region" aria-labelledby="credit-name" lang="en"></pre>
+  </section>
+</dialog>
+<dialog id="library" aria-labelledby="library-title">
+  <div class="heading">
+    <h2 id="library-title"><i data-icon="layers"></i>Browse recipes <small id="count" aria-live="polite"></small></h2>
+    <button class="quiet square" id="dismiss" aria-label="Close"><i data-icon="close"></i></button>
+  </div>
+  <label class="search"><i data-icon="search"></i><input type="search" id="search" autofocus placeholder="Search recipes" aria-label="Search recipes"></label>
+  <div class="collection">
+    <div id="categories" role="group" aria-label="All recipes"></div>
+    <div id="gallery"></div>
+  </div>
+</dialog>
+<dialog id="docs" aria-labelledby="docs-title">
+  <div class="heading"><h2 id="docs-title"><i data-icon="book"></i>Lua API guide</h2><button class="quiet square" id="close" aria-label="Close"><i data-icon="close"></i></button></div>
+  <article></article>
+</dialog>
+<script src="$GODOT_URL"></script>
+<script type="application/json" id="locales"><!--LAB_LOCALES--></script>
+<script src="lab.js"></script>
+<script type="module">
+try {
+  const engine = new Engine($GODOT_CONFIG);
+  const missing = Engine.getMissingFeatures({threads:$GODOT_THREADS_ENABLED});
+  if (missing.length) throw Error(missing.join('\n'));
+  await engine.startGame({onProgress:(n,total)=>{
+    if(total>0) document.querySelector('progress').value = 80*n/total;
+  }});
+  window.dispatchEvent(new Event('resize'));
+} catch(e) {
+  console.error(e);
+  mapLab.fail(String(e));
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,8 @@
+/deps/*
+!/deps/godot-*-web-templates.zip.provenance
+tmp/
+artifacts/
+**/bin/
+**/obj/
+.godot/
+.vs/

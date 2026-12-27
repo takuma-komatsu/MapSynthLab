@@ -1,0 +1,84 @@
+{
+  "guide": [
+    [
+      "",
+      "Choose one base, apply operations in order and return one bake. `seed` and `size` follow the controls. Press Ctrl + Enter to regenerate."
+    ],
+    [
+      "code",
+      "local m = mapsynth.bark({ seed = seed })\nlocal moss = mapsynth.fbm(8, 4)\nm:blend_color(moss, {0.1, 0.24, 0.05}, 0.7)\nreturn m:bake(size)"
+    ],
+    [
+      "#",
+      "Base material"
+    ],
+    [
+      "",
+      "Call `mapsynth.rock({ seed = 42, facets = 12 })` or omit the table for defaults. All constructors take `seed` (integer 0–999999999) and `grit` (0–1). Colors use linear RGB, 0–1 per channel."
+    ],
+    [
+      "rock / rock_face",
+      "`facets` 1–32 (integer), `chips` 0–3000 per m². Block `step` 0–100, `joints` depth 0–30 and `erosion` amplitude 0–80 in mm. Edge `rounding` 1–48 texels at 1024."
+    ],
+    [
+      "bark",
+      "`years` 1–80 (integer), `knots` 0–12, `moss` 0–1. Crack `width` threshold 40–600, `length` 100–2500, `opening` 4–80 in texels at 1024. `lean` 0–1.2, `flakes` and `shards` 0–8, `ridge` 0–20 mm."
+    ],
+    [
+      "forest_floor / mud_leaves / sand / gravel / grass / leaves",
+      "Cover `density` 0–1.5, `bed` relief 1–80 mm, dry `soil` and `damp` colors as `{r,g,b}`, `soil_roughness` 0.25–1."
+    ],
+    [
+      "#",
+      "Surface operations"
+    ],
+    [
+      "mapsynth.fbm(cells, octaves, cells_y)",
+      "Periodic noise mask. Use 1–32 cells and 1–6 octaves (integers). Omit the vertical count for square cells."
+    ],
+    [
+      "mapsynth.edges(cells, width, warp)",
+      "Tileable cell boundaries for cracks, grout and veins. Use 2–32 cells per side (integer), width 0.01–0.25 relative to cell size and optional warp 0–1. Start with `mapsynth.edges(6, 0.1, 0.15)`."
+    ],
+    [
+      "m:blend_color(mask, rgb, strength)",
+      "Tint through a mask. Reuse it for roughness and deposits."
+    ],
+    [
+      "m:tint(rgb, strength)",
+      "Tint the whole surface. Both color operations accept strength 0–1, default 1."
+    ],
+    [
+      "m:weather(amount)",
+      "Fade the color and move roughness toward 0.92. Amount 0–1."
+    ],
+    [
+      "m:roughness(value, weight, mask)",
+      "From polished (0) to matte (1). Weight 0–1 defaults to 1. Both weight and mask are optional."
+    ],
+    [
+      "m:deposit(mask, millimeters)",
+      "Raise or carve masked areas by −30 to 30 mm."
+    ],
+    [
+      "m:relief(scale)",
+      "Multiply heights by 0–3 before deriving normals. Parallax only changes the preview."
+    ],
+    [
+      "return m:bake(size)",
+      "Choose 256, 512, 1024 or 2048 px per side. An explicit value overrides the control. Try 512 first. Baking and exporting at 2048 use more memory and can pause the app."
+    ],
+    [
+      "#",
+      "Local execution and export"
+    ],
+    [
+      "",
+      "One material, three masks, eight operations. Up to 4096 characters and 8192 Lua instructions. Use lists like `{r,g,b}` or named fields. Table writes need literal names or constant indices 1–16. No standard libraries, concatenation or varargs. The 250 ms Lua limit excludes synchronous C# generation. Large maps may pause the app."
+    ],
+    [
+      "",
+      "Export saves the last successful bake. ZIP contains four PNGs and Lua. A saved first line such as `local seed, size = 73, 256` sets both defaults even for omitted arguments. Remove that line to use the controls again."
+    ]
+  ]
+}
