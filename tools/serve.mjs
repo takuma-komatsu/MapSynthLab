@@ -9,7 +9,7 @@ export function serve(port = 8062, root = site) {
   return createServer(async (req, res) => {
     const path = req.url.split('?')[0];
     const name = path === '/' ? 'index.html' : path.slice(1);
-    if (!['GET','HEAD'].includes(req.method) || !/^(index(\.audio(\.position)?\.worklet|\.side)?\.(wasm|html|js|pck|png)|libdn2cpp\.wasm|lab\.(css|js)|JetBrainsMono-(Regular|Italic)\.woff2)$/.test(name)) {
+    if (!['GET','HEAD'].includes(req.method) || !/^(index(\.audio(\.position)?\.worklet|\.side)?\.(wasm|html|js|pck|png)|libdn2cpp\.wasm|lab\.(css|js)|JetBrainsMono-Regular\.woff2)$/.test(name)) {
       res.writeHead(404).end();
       return;
     }

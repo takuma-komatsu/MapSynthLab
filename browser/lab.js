@@ -329,12 +329,8 @@
     $('syntax').style.height = $('numbers').style.height = height+'px';
     sync();
   }).observe(code);
-  // Keep comments on the textarea's metrics until both matching faces are ready.
-  Promise.allSettled(['normal','italic'].map(style => document.fonts.load(style+' 16px "JetBrains Mono"')))
-    .then(faces => {
-      if (faces.every(face => face.value?.length)) $('syntax').classList.add('has-italic');
-      sync();
-    });
+  // Font swaps can shift the overlay's scroll position without resizing the textarea.
+  document.fonts.addEventListener('loadingdone',sync);
   // Godot cancels canvas keydowns. Leave Tab and Shift+Tab to the browser.
   $('canvas').addEventListener('keydown', e => {
     if (e.key === 'Tab' && !e.isComposing && !e.altKey && !e.ctrlKey && !e.metaKey)

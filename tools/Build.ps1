@@ -83,5 +83,5 @@ foreach ($tag in $startup.Keys) {
 $json = ConvertTo-Json -InputObject $startup -Compress -Depth 5 -EscapeHandling EscapeHtml
 $page = Get-Content -Raw -LiteralPath "$Web/index.html"
 $page.Replace('<!--LAB_LOCALES-->', $json) | Set-Content -NoNewline -Encoding utf8 "$Web/index.html"
-Copy-Item -LiteralPath browser/lab.js,browser/lab.css,browser/JetBrainsMono-Regular.woff2,browser/JetBrainsMono-Italic.woff2 -Destination $Web
+Copy-Item -LiteralPath browser/lab.js,browser/lab.css,browser/JetBrainsMono-Regular.woff2 -Destination $Web
 Get-ChildItem -LiteralPath $Web -File | Select-Object Name,Length

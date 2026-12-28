@@ -44,7 +44,7 @@ function Test-WebArtifacts {
         }
     } finally { $zip.Dispose() }
     Assert-LabHash "$Web/libdn2cpp.wasm" (Get-FileHash "$mono/dn2cpp/stage/web-ExportRelease-win-x64/libdn2cpp.wasm").Hash
-    $browser = 'lab.js','lab.css','JetBrainsMono-Regular.woff2','JetBrainsMono-Italic.woff2'
+    $browser = 'lab.js','lab.css','JetBrainsMono-Regular.woff2'
     foreach ($name in $browser) { Assert-LabHash "$Web/$name" (Get-FileHash "browser/$name").Hash }
     $files = Get-ChildItem -LiteralPath $Web -Force
     $allowed = 'index.html','index.png','index.pck','index.wasm','index.side.wasm','index.js',

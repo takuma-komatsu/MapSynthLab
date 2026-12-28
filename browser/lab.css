@@ -5,13 +5,6 @@
   font-style:normal;
   font-display:swap;
 }
-@font-face {
-  font-family:"JetBrains Mono";
-  src:url("JetBrainsMono-Italic.woff2") format("woff2");
-  font-weight:400;
-  font-style:italic;
-  font-display:swap;
-}
 * { box-sizing:border-box }
 :root {
   color-scheme:dark;
@@ -116,7 +109,7 @@ option { color:var(--ink); background:#202228 }
   position:absolute; margin:0; overflow:hidden; white-space:pre; font:inherit;
   inset:0; padding:var(--top) 16px var(--top) var(--start);
   background:transparent; border:0; text-align:left; letter-spacing:0; tab-size:inherit;
-  /* Match JetBrains Mono's 0.6em cell while the local files load. */
+  /* Match JetBrains Mono's 0.6em cell while the local font loads. */
   font-size-adjust:ch-width .6;
   font-kerning:none; font-variant-ligatures:none; font-feature-settings:"liga" 0,"calt" 0;
   font-synthesis:none;
@@ -134,7 +127,6 @@ option { color:var(--ink); background:#202228 }
 #numbers .current { color:#d4dbe9 }
 #syntax { color:#d6dee7; pointer-events:none }
 .comment { color:#819086 }
-#syntax.has-italic .comment { font-style:italic }
 .keyword { color:#c6a2ff }
 .api { color:#95dbef }
 .method { color:#bce992 }
