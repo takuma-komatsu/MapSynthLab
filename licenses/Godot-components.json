@@ -1,0 +1,1574 @@
+[
+  {
+    "name": "AccessKit",
+    "parts": [
+      {
+        "files": [
+          "thirdparty/accesskit/*"
+        ],
+        "copyright": [
+          "2023, The AccessKit Authors."
+        ],
+        "license": "Expat"
+      }
+    ]
+  },
+  {
+    "name": "AMD FidelityFX Super Resolution",
+    "parts": [
+      {
+        "files": [
+          "thirdparty/amd-fsr/*"
+        ],
+        "copyright": [
+          "2021, Advanced Micro Devices, Inc."
+        ],
+        "license": "Expat"
+      }
+    ]
+  },
+  {
+    "name": "AMD FidelityFX Super Resolution 2",
+    "parts": [
+      {
+        "files": [
+          "thirdparty/amd-fsr2/*"
+        ],
+        "copyright": [
+          "2022-2023, Advanced Micro Devices, Inc."
+        ],
+        "license": "Expat"
+      }
+    ]
+  },
+  {
+    "name": "ANGLE",
+    "parts": [
+      {
+        "files": [
+          "thirdparty/angle/*"
+        ],
+        "copyright": [
+          "2018, The ANGLE Project Authors."
+        ],
+        "license": "BSD-3-clause"
+      }
+    ]
+  },
+  {
+    "name": "Arm ASTC Encoder",
+    "parts": [
+      {
+        "files": [
+          "thirdparty/astcenc/*"
+        ],
+        "copyright": [
+          "2011-2025, Arm Limited"
+        ],
+        "license": "Apache-2.0"
+      }
+    ]
+  },
+  {
+    "name": "Basis Universal",
+    "parts": [
+      {
+        "files": [
+          "thirdparty/basis_universal/*"
+        ],
+        "copyright": [
+          "2019-2025, Binomial LLC."
+        ],
+        "license": "Apache-2.0"
+      }
+    ]
+  },
+  {
+    "name": "bcdec",
+    "parts": [
+      {
+        "files": [
+          "thirdparty/misc/bcdec.h"
+        ],
+        "copyright": [
+          "2022, Sergii Kudlai"
+        ],
+        "license": "Expat"
+      }
+    ]
+  },
+  {
+    "name": "Betsy",
+    "parts": [
+      {
+        "files": [
+          "modules/betsy/alpha_stitch.glsl",
+          "modules/betsy/bc1.glsl",
+          "modules/betsy/bc4.glsl",
+          "modules/betsy/bc6h.glsl"
+        ],
+        "copyright": [
+          "2020-2022, Matias N. Goldberg"
+        ],
+        "license": "Expat"
+      }
+    ]
+  },
+  {
+    "name": "Brotli",
+    "parts": [
+      {
+        "files": [
+          "thirdparty/brotli/*"
+        ],
+        "copyright": [
+          "2009, 2010, 2013-2016 by the Brotli Authors."
+        ],
+        "license": "Expat"
+      }
+    ]
+  },
+  {
+    "name": "Bullet Continuous Collision Detection and Physics Library",
+    "parts": [
+      {
+        "files": [
+          "core/math/convex_hull.cpp",
+          "core/math/convex_hull.h"
+        ],
+        "copyright": [
+          "2011, Ole Kniemeyer, MAXON, www.maxon.net",
+          "2014-present, Godot Engine contributors",
+          "2007-2014, Juan Linietsky, Ariel Manzur"
+        ],
+        "license": "Expat and Zlib"
+      },
+      {
+        "files": [
+          "modules/godot_physics_3d/gjk_epa.cpp",
+          "modules/godot_physics_3d/joints/godot_generic_6dof_joint_3d.cpp",
+          "modules/godot_physics_3d/joints/godot_generic_6dof_joint_3d.h",
+          "modules/godot_physics_3d/joints/godot_hinge_joint_3d.cpp",
+          "modules/godot_physics_3d/joints/godot_hinge_joint_3d.h",
+          "modules/godot_physics_3d/joints/godot_jacobian_entry_3d.h",
+          "modules/godot_physics_3d/joints/godot_pin_joint_3d.cpp",
+          "modules/godot_physics_3d/joints/godot_pin_joint_3d.h",
+          "modules/godot_physics_3d/joints/godot_slider_joint_3d.cpp",
+          "modules/godot_physics_3d/joints/godot_slider_joint_3d.h",
+          "modules/godot_physics_3d/godot_soft_body_3d.cpp",
+          "modules/godot_physics_3d/godot_soft_body_3d.h",
+          "modules/godot_physics_3d/godot_shape_3d.cpp",
+          "modules/godot_physics_3d/godot_shape_3d.h"
+        ],
+        "copyright": [
+          "2003-2008, Erwin Coumans",
+          "2014-present, Godot Engine contributors",
+          "2007-2014, Juan Linietsky, Ariel Manzur"
+        ],
+        "license": "Expat and Zlib"
+      },
+      {
+        "files": [
+          "modules/godot_physics_3d/joints/godot_cone_twist_joint_3d.cpp",
+          "modules/godot_physics_3d/joints/godot_cone_twist_joint_3d.h"
+        ],
+        "copyright": [
+          "2007, Starbreeze Studios",
+          "2014-present, Godot Engine contributors",
+          "2007-2014, Juan Linietsky, Ariel Manzur"
+        ],
+        "license": "Expat and Zlib"
+      }
+    ]
+  },
+  {
+    "name": "CA certificates",
+    "parts": [
+      {
+        "files": [
+          "thirdparty/certs/ca-bundle.crt"
+        ],
+        "copyright": [
+          "Mozilla Contributors"
+        ],
+        "license": "MPL-2.0"
+      }
+    ]
+  },
+  {
+    "name": "Chipmunk2D Joint Constraints",
+    "parts": [
+      {
+        "files": [
+          "modules/godot_physics_2d/godot_joints_2d.cpp"
+        ],
+        "copyright": [
+          "2007, Scott Lembcke"
+        ],
+        "license": "Expat"
+      }
+    ]
+  },
+  {
+    "name": "Clipper2",
+    "parts": [
+      {
+        "files": [
+          "thirdparty/clipper2/*"
+        ],
+        "copyright": [
+          "2010-2025, Angus Johnson"
+        ],
+        "license": "BSL-1.0"
+      }
+    ]
+  },
+  {
+    "name": "Convection Texture Tools Stand-Alone Kernels",
+    "parts": [
+      {
+        "files": [
+          "thirdparty/cvtt/*"
+        ],
+        "copyright": [
+          "2018, Eric Lasota",
+          "2018, Microsoft Corp."
+        ],
+        "license": "Expat"
+      }
+    ]
+  },
+  {
+    "name": "D3D12 Memory Allocator",
+    "parts": [
+      {
+        "files": [
+          "thirdparty/d3d12ma/*"
+        ],
+        "copyright": [
+          "2019-2022 Advanced Micro Devices, Inc."
+        ],
+        "license": "Expat"
+      }
+    ]
+  },
+  {
+    "name": "DirectX Headers",
+    "parts": [
+      {
+        "files": [
+          "thirdparty/directx_headers/*"
+        ],
+        "copyright": [
+          "Microsoft Corporation"
+        ],
+        "license": "Expat"
+      }
+    ]
+  },
+  {
+    "name": "doctest",
+    "parts": [
+      {
+        "files": [
+          "thirdparty/doctest/*"
+        ],
+        "copyright": [
+          "2016-2023, Viktor Kirilov"
+        ],
+        "license": "Expat"
+      }
+    ]
+  },
+  {
+    "name": "DroidSans font",
+    "parts": [
+      {
+        "files": [
+          "thirdparty/fonts/DroidSans*.woff2"
+        ],
+        "copyright": [
+          "2008, The Android Open Source Project"
+        ],
+        "license": "Apache-2.0"
+      }
+    ]
+  },
+  {
+    "name": "dr_libs",
+    "parts": [
+      {
+        "files": [
+          "thirdparty/dr_libs/*"
+        ],
+        "copyright": [
+          "2020, David Reid"
+        ],
+        "license": "Unlicense or MIT-0"
+      }
+    ]
+  },
+  {
+    "name": "Embree",
+    "parts": [
+      {
+        "files": [
+          "thirdparty/embree/*"
+        ],
+        "copyright": [
+          "2009-2021 Intel Corporation"
+        ],
+        "license": "Apache-2.0"
+      }
+    ]
+  },
+  {
+    "name": "ENet",
+    "parts": [
+      {
+        "files": [
+          "thirdparty/enet/*"
+        ],
+        "copyright": [
+          "2002-2024, Lee Salzman"
+        ],
+        "license": "Expat"
+      }
+    ]
+  },
+  {
+    "name": "etcpak",
+    "parts": [
+      {
+        "files": [
+          "thirdparty/etcpak/*"
+        ],
+        "copyright": [
+          "2013-2022, Bartosz Taudul"
+        ],
+        "license": "BSD-3-clause"
+      }
+    ]
+  },
+  {
+    "name": "Fast Filtering of Reflection Probes",
+    "parts": [
+      {
+        "files": [
+          "thirdparty/misc/cubemap_coeffs.h"
+        ],
+        "copyright": [
+          "2016, Activision Publishing, Inc."
+        ],
+        "license": "Expat"
+      }
+    ]
+  },
+  {
+    "name": "FastLZ",
+    "parts": [
+      {
+        "files": [
+          "thirdparty/misc/fastlz.c",
+          "thirdparty/misc/fastlz.h"
+        ],
+        "copyright": [
+          "2005-2020, Ariya Hidayat"
+        ],
+        "license": "Expat"
+      }
+    ]
+  },
+  {
+    "name": "FastNoise Lite",
+    "parts": [
+      {
+        "files": [
+          "thirdparty/misc/FastNoiseLite.h"
+        ],
+        "copyright": [
+          "2023, Jordan Peck and contributors"
+        ],
+        "license": "Expat"
+      }
+    ]
+  },
+  {
+    "name": "GamepadMotionHelpers",
+    "parts": [
+      {
+        "files": [
+          "thirdparty/gamepadmotionhelpers/*"
+        ],
+        "copyright": [
+          "2020-2023, Julian \"Jibb\" Smart"
+        ],
+        "license": "Expat"
+      }
+    ]
+  },
+  {
+    "name": "glad",
+    "parts": [
+      {
+        "files": [
+          "thirdparty/glad/*"
+        ],
+        "copyright": [
+          "2013-2022, David Herberth",
+          "2013-2020, The Khronos Group Inc."
+        ],
+        "license": "CC0-1.0 and Apache-2.0"
+      }
+    ]
+  },
+  {
+    "name": "glslang",
+    "parts": [
+      {
+        "files": [
+          "thirdparty/glslang/*"
+        ],
+        "copyright": [
+          "2015-2020, Google, Inc.",
+          "2014-2020, The Khronos Group Inc",
+          "2002, NVIDIA Corporation."
+        ],
+        "license": "glslang"
+      }
+    ]
+  },
+  {
+    "name": "Godot Engine",
+    "parts": [
+      {
+        "files": [
+          "*"
+        ],
+        "copyright": [
+          "2014-present, Godot Engine contributors",
+          "2007-2014, Juan Linietsky, Ariel Manzur"
+        ],
+        "license": "Expat"
+      }
+    ]
+  },
+  {
+    "name": "Godot Engine logo",
+    "parts": [
+      {
+        "files": [
+          "misc/logo/*"
+        ],
+        "copyright": [
+          "2017, Andrea Calabró"
+        ],
+        "license": "CC-BY-4.0"
+      }
+    ]
+  },
+  {
+    "name": "Graphite engine",
+    "parts": [
+      {
+        "files": [
+          "thirdparty/graphite/*"
+        ],
+        "copyright": [
+          "2010, SIL International"
+        ],
+        "license": "Expat"
+      }
+    ]
+  },
+  {
+    "name": "Grisu2 float serialization algorithm",
+    "parts": [
+      {
+        "files": [
+          "thirdparty/grisu2/*"
+        ],
+        "copyright": [
+          "2009, Florian Loitsch",
+          "2018-2023, The simdjson authors"
+        ],
+        "license": "Expat and Apache-2.0"
+      }
+    ]
+  },
+  {
+    "name": "HarfBuzz text shaping library",
+    "parts": [
+      {
+        "files": [
+          "thirdparty/harfbuzz/*"
+        ],
+        "copyright": [
+          "2010-2022, Google, Inc.",
+          "2015-2020, Ebrahim Byagowi",
+          "2019,2020, Facebook, Inc.",
+          "2012, 2015, Mozilla Foundation",
+          "2011, Codethink Limited",
+          "2008, 2010, Nokia Corporation and/or its subsidiary(-ies)",
+          "2009, Keith Stribley",
+          "2011, Martin Hosken and SIL International",
+          "2007, Chris Wilson",
+          "2005-2006, 2020-2023, Behdad Esfahbod",
+          "2004, 2007-2010, 2013, 2021-2023, Red Hat, Inc.",
+          "1998-2005, David Turner and Werner Lemberg",
+          "2016, Igalia, S.L.",
+          "2022, Matthias Clasen",
+          "2018, 2021, Khaled Hosny",
+          "2018-2020, Adobe, Inc.",
+          "2013-2015, Alexei Podtelezhnikov"
+        ],
+        "license": "HarfBuzz"
+      }
+    ]
+  },
+  {
+    "name": "hidapi",
+    "parts": [
+      {
+        "files": [
+          "thirdparty/sdl/hidapi/*"
+        ],
+        "copyright": [
+          "2010, Alan Ott, Signal 11 Software"
+        ],
+        "license": "BSD-3-clause"
+      }
+    ]
+  },
+  {
+    "name": "Intel ASSAO and related files",
+    "parts": [
+      {
+        "files": [
+          "servers/rendering/renderer_rd/shaders/effects/ss_effects_downsample.glsl",
+          "servers/rendering/renderer_rd/shaders/effects/ssao_blur.glsl",
+          "servers/rendering/renderer_rd/shaders/effects/ssao_importance_map.glsl",
+          "servers/rendering/renderer_rd/shaders/effects/ssao_interleave.glsl",
+          "servers/rendering/renderer_rd/shaders/effects/ssao.glsl",
+          "servers/rendering/renderer_rd/shaders/effects/ssil_blur.glsl",
+          "servers/rendering/renderer_rd/shaders/effects/ssil_importance_map.glsl",
+          "servers/rendering/renderer_rd/shaders/effects/ssil_interleave.glsl",
+          "servers/rendering/renderer_rd/shaders/effects/ssil.glsl"
+        ],
+        "copyright": [
+          "2016, Intel Corporation"
+        ],
+        "license": "Expat"
+      }
+    ]
+  },
+  {
+    "name": "Inter font",
+    "parts": [
+      {
+        "files": [
+          "thirdparty/fonts/Inter*.woff2"
+        ],
+        "copyright": [
+          "2016, The Inter Project Authors"
+        ],
+        "license": "OFL-1.1"
+      }
+    ]
+  },
+  {
+    "name": "International Components for Unicode",
+    "parts": [
+      {
+        "files": [
+          "thirdparty/icu4c/*"
+        ],
+        "copyright": [
+          "2016-2024, Unicode, Inc."
+        ],
+        "license": "Unicode"
+      }
+    ]
+  },
+  {
+    "name": "JetBrains Mono font",
+    "parts": [
+      {
+        "files": [
+          "thirdparty/fonts/JetBrainsMono_Regular.woff2"
+        ],
+        "copyright": [
+          "2020, JetBrains s.r.o."
+        ],
+        "license": "OFL-1.1"
+      }
+    ]
+  },
+  {
+    "name": "Joint Non-Local Means (JNLM) denoiser",
+    "parts": [
+      {
+        "files": [
+          "modules/lightmapper_rd/lm_compute.glsl"
+        ],
+        "copyright": [
+          "2020, Manuel Prandini",
+          "2014-present, Godot Engine contributors",
+          "2007-2014, Juan Linietsky, Ariel Manzur"
+        ],
+        "license": "Expat"
+      }
+    ]
+  },
+  {
+    "name": "Jolt Physics",
+    "parts": [
+      {
+        "files": [
+          "modules/jolt_physics/spaces/jolt_temp_allocator.cpp"
+        ],
+        "copyright": [
+          "2021, Jorrit Rouwe",
+          "2014-present, Godot Engine contributors",
+          "2007-2014, Juan Linietsky, Ariel Manzur"
+        ],
+        "license": "Expat"
+      },
+      {
+        "files": [
+          "thirdparty/jolt_physics/*"
+        ],
+        "copyright": [
+          "2021, Jorrit Rouwe"
+        ],
+        "license": "Expat"
+      }
+    ]
+  },
+  {
+    "name": "KTX",
+    "parts": [
+      {
+        "files": [
+          "thirdparty/libktx/*"
+        ],
+        "copyright": [
+          "2013-2020, Mark Callow",
+          "2010-2020 The Khronos Group, Inc."
+        ],
+        "license": "Apache-2.0"
+      }
+    ]
+  },
+  {
+    "name": "libbacktrace",
+    "parts": [
+      {
+        "files": [
+          "thirdparty/libbacktrace/*"
+        ],
+        "copyright": [
+          "2012-2021, Free Software Foundation, Inc."
+        ],
+        "license": "BSD-3-clause"
+      }
+    ]
+  },
+  {
+    "name": "libjingle",
+    "parts": [
+      {
+        "files": [
+          "thirdparty/misc/ifaddrs-android.cc",
+          "thirdparty/misc/ifaddrs-android.h"
+        ],
+        "copyright": [
+          "2012-2013, Google Inc."
+        ],
+        "license": "BSD-3-clause"
+      }
+    ]
+  },
+  {
+    "name": "libjpeg-turbo",
+    "parts": [
+      {
+        "files": [
+          "thirdparty/libjpeg-turbo/*"
+        ],
+        "copyright": [
+          "2009-2025, D. R. Commander",
+          "2015, Viktor Szathmáry.",
+          "1991-2020, Thomas G. Lane, Guido Vollbeding"
+        ],
+        "license": "BSD-3-clause and IJG"
+      }
+    ]
+  },
+  {
+    "name": "libpng",
+    "parts": [
+      {
+        "files": [
+          "thirdparty/libpng/*"
+        ],
+        "copyright": [
+          "1995-2026, The PNG Reference Library Authors.",
+          "2018-2026, Cosmin Truta.",
+          "2000-2002, 2004, 2006-2018 Glenn Randers-Pehrson.",
+          "1996-1997, Andreas Dilger.",
+          "1995-1996, Guy Eric Schalnat, Group 42, Inc."
+        ],
+        "license": "Zlib"
+      }
+    ]
+  },
+  {
+    "name": "Linux AppStream Metadata File",
+    "parts": [
+      {
+        "files": [
+          "misc/dist/linux/org.godotengine.Godot.appdata.xml"
+        ],
+        "copyright": [
+          "2017-2022, Rémi Verschelde"
+        ],
+        "license": "CC0-1.0"
+      }
+    ]
+  },
+  {
+    "name": "Manifold",
+    "parts": [
+      {
+        "files": [
+          "thirdparty/manifold/*"
+        ],
+        "copyright": [
+          "2020-2025, The Manifold Authors"
+        ],
+        "license": "Apache-2.0"
+      }
+    ]
+  },
+  {
+    "name": "Mbed TLS",
+    "parts": [
+      {
+        "files": [
+          "thirdparty/mbedtls/*"
+        ],
+        "copyright": [
+          "The Mbed TLS Contributors"
+        ],
+        "license": "Apache-2.0"
+      }
+    ]
+  },
+  {
+    "name": "Mesa Wayland protocols",
+    "parts": [
+      {
+        "files": [
+          "thirdparty/wayland-protocols/mesa/wayland-drm.xml"
+        ],
+        "copyright": [
+          "2008-2011, Kristian Høgsberg",
+          "2010-2011, Intel Corporation"
+        ],
+        "license": "X11"
+      }
+    ]
+  },
+  {
+    "name": "meshoptimizer",
+    "parts": [
+      {
+        "files": [
+          "thirdparty/meshoptimizer/*"
+        ],
+        "copyright": [
+          "2016-2026, Arseny Kapoulkine"
+        ],
+        "license": "Expat"
+      }
+    ]
+  },
+  {
+    "name": "metal-cpp",
+    "parts": [
+      {
+        "files": [
+          "thirdparty/metal-cpp/*"
+        ],
+        "copyright": [
+          "2024, Apple Inc."
+        ],
+        "license": "Apache-2.0"
+      }
+    ]
+  },
+  {
+    "name": "mingw-std-threads",
+    "parts": [
+      {
+        "files": [
+          "thirdparty/mingw-std-threads/*"
+        ],
+        "copyright": [
+          "2016, Mega Limited"
+        ],
+        "license": "BSD-2-clause"
+      }
+    ]
+  },
+  {
+    "name": "Minimal PCG32 implementation",
+    "parts": [
+      {
+        "files": [
+          "thirdparty/misc/pcg.cpp",
+          "thirdparty/misc/pcg.h"
+        ],
+        "copyright": [
+          "2014, M.E. O'Neill"
+        ],
+        "license": "Apache-2.0"
+      }
+    ]
+  },
+  {
+    "name": "MiniUPnP Project",
+    "parts": [
+      {
+        "files": [
+          "thirdparty/miniupnpc/*"
+        ],
+        "copyright": [
+          "2005-2025, Thomas Bernard"
+        ],
+        "license": "BSD-3-clause"
+      }
+    ]
+  },
+  {
+    "name": "MiniZip",
+    "parts": [
+      {
+        "files": [
+          "thirdparty/minizip/*"
+        ],
+        "copyright": [
+          "1998-2026, Gilles Vollant",
+          "2007-2008, Even Rouault",
+          "2009-2010, Mathias Svensson"
+        ],
+        "license": "Zlib"
+      }
+    ]
+  },
+  {
+    "name": "Multi-channel signed distance field generator",
+    "parts": [
+      {
+        "files": [
+          "thirdparty/msdfgen/*"
+        ],
+        "copyright": [
+          "2014-2025, Viktor Chlumsky"
+        ],
+        "license": "Expat"
+      }
+    ]
+  },
+  {
+    "name": "Noto Sans font",
+    "parts": [
+      {
+        "files": [
+          "thirdparty/fonts/NotoSans*.woff2"
+        ],
+        "copyright": [
+          "2012, Google Inc."
+        ],
+        "license": "OFL-1.1"
+      }
+    ]
+  },
+  {
+    "name": "NVIDIA NVAPI (minimal excerpt)",
+    "parts": [
+      {
+        "files": [
+          "thirdparty/misc/nvapi_minimal.h"
+        ],
+        "copyright": [
+          "2019-2022, NVIDIA Corporation"
+        ],
+        "license": "Expat"
+      }
+    ]
+  },
+  {
+    "name": "NVidia's FXAA 3.11, simplified by Simon Rodriguez",
+    "parts": [
+      {
+        "files": [
+          "servers/rendering/renderer_rd/shaders/effects/tonemap.glsl"
+        ],
+        "copyright": [
+          "2014-2015, NVIDIA CORPORATION",
+          "2017 Simon Rodriguez"
+        ],
+        "license": "BSD-3-clause and Expat"
+      }
+    ]
+  },
+  {
+    "name": "OggTheora",
+    "parts": [
+      {
+        "files": [
+          "thirdparty/libtheora/*"
+        ],
+        "copyright": [
+          "2002-2009, Xiph.org Foundation"
+        ],
+        "license": "BSD-3-clause"
+      }
+    ]
+  },
+  {
+    "name": "OggVorbis",
+    "parts": [
+      {
+        "files": [
+          "thirdparty/libogg/*"
+        ],
+        "copyright": [
+          "2002, Xiph.org Foundation"
+        ],
+        "license": "BSD-3-clause"
+      },
+      {
+        "files": [
+          "thirdparty/libvorbis/*"
+        ],
+        "copyright": [
+          "2002-2015, Xiph.org Foundation"
+        ],
+        "license": "BSD-3-clause"
+      }
+    ]
+  },
+  {
+    "name": "OK Lab color space",
+    "parts": [
+      {
+        "files": [
+          "thirdparty/misc/ok_color.h",
+          "thirdparty/misc/ok_color_shader.h"
+        ],
+        "copyright": [
+          "2021, Björn Ottosson"
+        ],
+        "license": "Expat"
+      }
+    ]
+  },
+  {
+    "name": "Open Dynamics Engine",
+    "parts": [
+      {
+        "files": [
+          "modules/godot_physics_3d/godot_collision_solver_3d_sat.cpp"
+        ],
+        "copyright": [
+          "2001-2003, Russell L. Smith, Alen Ladavac, Nguyen Binh"
+        ],
+        "license": "BSD-3-clause"
+      }
+    ]
+  },
+  {
+    "name": "Open Sans font",
+    "parts": [
+      {
+        "files": [
+          "thirdparty/fonts/OpenSans*.woff2"
+        ],
+        "copyright": [
+          "2020, The Open Sans Project Authors"
+        ],
+        "license": "OFL-1.1"
+      }
+    ]
+  },
+  {
+    "name": "OpenXR Loader",
+    "parts": [
+      {
+        "files": [
+          "thirdparty/openxr/*"
+        ],
+        "copyright": [
+          "2020-2025, The Khronos Group Inc."
+        ],
+        "license": "Apache-2.0"
+      }
+    ]
+  },
+  {
+    "name": "PCRE2",
+    "parts": [
+      {
+        "files": [
+          "thirdparty/pcre2/*"
+        ],
+        "copyright": [
+          "1997-2024, University of Cambridge",
+          "2009-2024, Zoltan Herczeg"
+        ],
+        "license": "BSD-3-clause"
+      }
+    ]
+  },
+  {
+    "name": "PolyPartition / Triangulator",
+    "parts": [
+      {
+        "files": [
+          "thirdparty/misc/polypartition.cpp",
+          "thirdparty/misc/polypartition.h"
+        ],
+        "copyright": [
+          "2011-2021, Ivan Fratric and contributors"
+        ],
+        "license": "Expat"
+      }
+    ]
+  },
+  {
+    "name": "ProcessPhoenix",
+    "parts": [
+      {
+        "files": [
+          "platform/android/java/lib/src/main/java/org/godotengine/godot/utils/ProcessPhoenix.java"
+        ],
+        "copyright": [
+          "2015, Jake Wharton"
+        ],
+        "license": "Apache-2.0"
+      }
+    ]
+  },
+  {
+    "name": "Quite OK Audio Format",
+    "parts": [
+      {
+        "files": [
+          "thirdparty/misc/qoa.h"
+        ],
+        "copyright": [
+          "2023, Dominic Szablewski"
+        ],
+        "license": "Expat"
+      }
+    ]
+  },
+  {
+    "name": "r128 library",
+    "parts": [
+      {
+        "files": [
+          "thirdparty/misc/r128.c",
+          "thirdparty/misc/r128.h"
+        ],
+        "copyright": [
+          "Alan Hickman"
+        ],
+        "license": "Unlicense"
+      }
+    ]
+  },
+  {
+    "name": "Recast",
+    "parts": [
+      {
+        "files": [
+          "thirdparty/recastnavigation/*"
+        ],
+        "copyright": [
+          "2009, Mikko Mononen"
+        ],
+        "license": "Zlib"
+      }
+    ]
+  },
+  {
+    "name": "Robert Penner's Easing Functions",
+    "parts": [
+      {
+        "files": [
+          "scene/animation/easing_equations.h"
+        ],
+        "copyright": [
+          "2001, Robert Penner",
+          "2014-present, Godot Engine contributors",
+          "2007-2014, Juan Linietsky, Ariel Manzur"
+        ],
+        "license": "Expat"
+      }
+    ]
+  },
+  {
+    "name": "RVO2",
+    "parts": [
+      {
+        "files": [
+          "thirdparty/rvo2/*"
+        ],
+        "copyright": [
+          "2016, University of North Carolina at Chapel Hill"
+        ],
+        "license": "Apache-2.0"
+      }
+    ]
+  },
+  {
+    "name": "SDL",
+    "parts": [
+      {
+        "files": [
+          "thirdparty/sdl/*"
+        ],
+        "copyright": [
+          "1997-2025, Sam Lantinga"
+        ],
+        "license": "Zlib"
+      }
+    ]
+  },
+  {
+    "name": "SMAZ",
+    "parts": [
+      {
+        "files": [
+          "thirdparty/misc/smaz.c",
+          "thirdparty/misc/smaz.h"
+        ],
+        "copyright": [
+          "2006-2009, Salvatore Sanfilippo"
+        ],
+        "license": "BSD-3-clause"
+      }
+    ]
+  },
+  {
+    "name": "SMOL-V",
+    "parts": [
+      {
+        "files": [
+          "thirdparty/misc/smolv.cpp",
+          "thirdparty/misc/smolv.h"
+        ],
+        "copyright": [
+          "2016-2024, Aras Pranckevicius"
+        ],
+        "license": "Unlicense or Expat"
+      }
+    ]
+  },
+  {
+    "name": "SPIRV-Cross",
+    "parts": [
+      {
+        "files": [
+          "thirdparty/spirv-cross/*"
+        ],
+        "copyright": [
+          "2015-2021, Arm Limited"
+        ],
+        "license": "Apache-2.0 or Expat"
+      }
+    ]
+  },
+  {
+    "name": "SPIRV-Headers",
+    "parts": [
+      {
+        "files": [
+          "thirdparty/spirv-headers/*"
+        ],
+        "copyright": [
+          "2015-2024, The Khronos Group Inc."
+        ],
+        "license": "Expat"
+      }
+    ]
+  },
+  {
+    "name": "SPIRV-Reflect",
+    "parts": [
+      {
+        "files": [
+          "thirdparty/spirv-reflect/*"
+        ],
+        "copyright": [
+          "2017-2022, Google Inc."
+        ],
+        "license": "Apache-2.0"
+      }
+    ]
+  },
+  {
+    "name": "stb libraries",
+    "parts": [
+      {
+        "files": [
+          "thirdparty/misc/stb_rect_pack.h"
+        ],
+        "copyright": [
+          "Sean Barrett"
+        ],
+        "license": "Unlicense or Expat"
+      }
+    ]
+  },
+  {
+    "name": "Subpixel Morphological Antialiasing",
+    "parts": [
+      {
+        "files": [
+          "servers/rendering/renderer_rd/shaders/effects/smaa_blending.glsl",
+          "servers/rendering/renderer_rd/shaders/effects/smaa_weight_calculation.glsl",
+          "servers/rendering/renderer_rd/shaders/effects/smaa_edge_detection.glsl",
+          "thirdparty/smaa/*"
+        ],
+        "copyright": [
+          "2013, Jorge Jimenez",
+          "2013, Jose I. Echevarria",
+          "2013, Belen Masia",
+          "2013, Fernando Navarro",
+          "2013, Diego Gutierrez"
+        ],
+        "license": "Expat"
+      }
+    ]
+  },
+  {
+    "name": "Swappy",
+    "parts": [
+      {
+        "files": [
+          "thirdparty/swappy-frame-pacing/*"
+        ],
+        "copyright": [
+          "2019, The Android Open Source Project"
+        ],
+        "license": "Apache-2.0"
+      }
+    ]
+  },
+  {
+    "name": "Tangent Space Normal Maps implementation",
+    "parts": [
+      {
+        "files": [
+          "thirdparty/misc/mikktspace.c",
+          "thirdparty/misc/mikktspace.h"
+        ],
+        "copyright": [
+          "2011, Morten S. Mikkelsen"
+        ],
+        "license": "Zlib"
+      }
+    ]
+  },
+  {
+    "name": "Temporal Anti-Aliasing resolve implementation",
+    "parts": [
+      {
+        "files": [
+          "servers/rendering/renderer_rd/shaders/effects/taa_resolve.glsl"
+        ],
+        "copyright": [
+          "2016, Panos Karabelas"
+        ],
+        "license": "Expat"
+      }
+    ]
+  },
+  {
+    "name": "The Android Open Source Project",
+    "parts": [
+      {
+        "files": [
+          "platform/android/java/editor/src/main/java/com/android/*",
+          "platform/android/java/lib/src/main/aidl/com/android/*",
+          "platform/android/java/lib/src/main/res/layout/status_bar_ongoing_event_progress_bar.xml",
+          "platform/android/java/lib/src/main/java/com/google/android/*"
+        ],
+        "copyright": [
+          "2008-2016, The Android Open Source Project",
+          "2002, Google, Inc."
+        ],
+        "license": "Apache-2.0"
+      }
+    ]
+  },
+  {
+    "name": "The FreeType Project",
+    "parts": [
+      {
+        "files": [
+          "thirdparty/freetype/*"
+        ],
+        "copyright": [
+          "1996-2025, David Turner, Robert Wilhelm, and Werner Lemberg."
+        ],
+        "license": "FTL"
+      }
+    ]
+  },
+  {
+    "name": "ThorVG",
+    "parts": [
+      {
+        "files": [
+          "thirdparty/thorvg/*"
+        ],
+        "copyright": [
+          "2020-2026, The ThorVG Project"
+        ],
+        "license": "Expat"
+      }
+    ]
+  },
+  {
+    "name": "TinyEXR",
+    "parts": [
+      {
+        "files": [
+          "thirdparty/tinyexr/*"
+        ],
+        "copyright": [
+          "2014-2021, Syoyo Fujita",
+          "2002, Industrial Light & Magic, a division of Lucas Digital Ltd. LLC"
+        ],
+        "license": "BSD-3-clause"
+      }
+    ]
+  },
+  {
+    "name": "ufbx",
+    "parts": [
+      {
+        "files": [
+          "thirdparty/ufbx/*"
+        ],
+        "copyright": [
+          "2020, Samuli Raivio"
+        ],
+        "license": "Expat"
+      }
+    ]
+  },
+  {
+    "name": "V-HACD",
+    "parts": [
+      {
+        "files": [
+          "thirdparty/vhacd/*"
+        ],
+        "copyright": [
+          "2011, Khaled Mamou",
+          "2003-2009, Erwin Coumans"
+        ],
+        "license": "BSD-3-clause"
+      }
+    ]
+  },
+  {
+    "name": "Vazirmatn font",
+    "parts": [
+      {
+        "files": [
+          "thirdparty/fonts/Vazirmatn*.woff2"
+        ],
+        "copyright": [
+          "2015, The Vazirmatn Project Authors."
+        ],
+        "license": "OFL-1.1"
+      }
+    ]
+  },
+  {
+    "name": "volk",
+    "parts": [
+      {
+        "files": [
+          "thirdparty/volk/*"
+        ],
+        "copyright": [
+          "2018-2025, Arseny Kapoulkine"
+        ],
+        "license": "Expat"
+      }
+    ]
+  },
+  {
+    "name": "Vulkan Headers",
+    "parts": [
+      {
+        "files": [
+          "thirdparty/vulkan/*"
+        ],
+        "copyright": [
+          "2015-2025, The Khronos Group Inc.",
+          "2015-2025, Valve Corporation",
+          "2015-2025, LunarG, Inc."
+        ],
+        "license": "Apache-2.0"
+      }
+    ]
+  },
+  {
+    "name": "Vulkan Memory Allocator",
+    "parts": [
+      {
+        "files": [
+          "thirdparty/vulkan/vk_mem_alloc.h"
+        ],
+        "copyright": [
+          "2017-2025, Advanced Micro Devices, Inc."
+        ],
+        "license": "Expat"
+      }
+    ]
+  },
+  {
+    "name": "Wayland core protocol",
+    "parts": [
+      {
+        "files": [
+          "thirdparty/wayland/*"
+        ],
+        "copyright": [
+          "2008-2012, Kristian Høgsberg",
+          "2010-2012, Intel Corporation",
+          "2011, Benjamin Franzke",
+          "2012, Collabora, Ltd."
+        ],
+        "license": "Expat"
+      }
+    ]
+  },
+  {
+    "name": "Wayland protocols",
+    "parts": [
+      {
+        "files": [
+          "thirdparty/wayland-protocols/*"
+        ],
+        "copyright": [
+          "2008-2013, Kristian Høgsberg",
+          "2010-2013, Intel Corporation",
+          "2013, Rafael Antognolli",
+          "2013, Jasper St. Pierre",
+          "2014, Jonas Ådahl",
+          "2014, Jason Ekstrand",
+          "2014-2015, Collabora, Ltd.",
+          "2015, Red Hat Inc."
+        ],
+        "license": "Expat"
+      }
+    ]
+  },
+  {
+    "name": "WebP codec",
+    "parts": [
+      {
+        "files": [
+          "thirdparty/libwebp/*"
+        ],
+        "copyright": [
+          "2010, Google Inc."
+        ],
+        "license": "BSD-3-clause"
+      }
+    ]
+  },
+  {
+    "name": "Wslay",
+    "parts": [
+      {
+        "files": [
+          "thirdparty/wslay/*"
+        ],
+        "copyright": [
+          "2011, 2012, 2015, Tatsuhiro Tsujikawa"
+        ],
+        "license": "Expat"
+      }
+    ]
+  },
+  {
+    "name": "xatlas",
+    "parts": [
+      {
+        "files": [
+          "thirdparty/xatlas/*"
+        ],
+        "copyright": [
+          "2018-2020, Jonathan Young",
+          "2013, Thekla, Inc",
+          "2006, NVIDIA Corporation, Ignacio Castano"
+        ],
+        "license": "Expat"
+      }
+    ]
+  },
+  {
+    "name": "YUV2RGB",
+    "parts": [
+      {
+        "files": [
+          "thirdparty/misc/yuv2rgb.h"
+        ],
+        "copyright": [
+          "2008-2011, Robin Watts"
+        ],
+        "license": "BSD-2-clause"
+      }
+    ]
+  },
+  {
+    "name": "zlib",
+    "parts": [
+      {
+        "files": [
+          "thirdparty/zlib/*"
+        ],
+        "copyright": [
+          "1995-2026, Jean-loup Gailly and Mark Adler"
+        ],
+        "license": "Zlib"
+      }
+    ]
+  },
+  {
+    "name": "Zstandard",
+    "parts": [
+      {
+        "files": [
+          "thirdparty/zstd/*"
+        ],
+        "copyright": [
+          "Meta Platforms, Inc. and affiliates."
+        ],
+        "license": "BSD-3-clause"
+      }
+    ]
+  }
+]

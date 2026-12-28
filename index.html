@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#101114">
+<title>MapSynth Lab · Material editor</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%23bcf687' d='M16 1 31 9 16 17 1 9ZM1 15l3-2 12 7 12-7 3 2-15 9ZM1 22l3-2 12 7 12-7 3 2-15 9Z'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="lab.css">
+</head>
+<body>
+<header>
+  <div class="brand"><svg viewBox="0 0 36 36" aria-hidden="true"><path fill="currentColor" d="M18 1 35 10 18 19 1 10Z"/><path stroke="currentColor" fill="none" stroke-width="3.6" stroke-linejoin="round" d="m2 17 16 8.5L34 17M2 24.5 18 33l16-8.5"/></svg>MapSynth<span>Lab</span></div>
+  <nav>
+    <label class="select locale" title="Language">
+      <i data-icon="globe"></i><select id="language" aria-label="Language"></select><i data-icon="chevron"></i>
+    </label>
+    <button id="guide" class="quiet" aria-label="API guide" disabled><i data-icon="book"></i><span>API guide</span></button>
+    <div class="anchor">
+      <button id="export" aria-label="Export" class="control" aria-haspopup="true" aria-expanded="false" disabled><i data-icon="download"></i><span>Export</span><i data-icon="chevron"></i></button>
+      <div id="downloads" class="popup" hidden>
+        <button data-export="-1"><i data-icon="layers"></i>All maps + recipe <em>ZIP</em></button>
+        <button data-export="-2"><i data-icon="code"></i>Recipe <em>LUA</em></button>
+        <div class="line"></div>
+        <div id="files"></div>
+      </div>
+    </div>
+  </nav>
+</header>
+<main>
+  <section id="editor" class="panel">
+    <div class="heading">
+      <h1><i data-icon="code"></i>Lua recipe</h1>
+      <div class="tools">
+        <button id="revert" class="quiet square" title="Restore example" aria-label="Restore example" disabled><i data-icon="reset"></i></button>
+        <button class="control" id="preset" title="Browse recipes" aria-haspopup="dialog" aria-controls="library" disabled>
+          <img alt="" hidden><span>Example recipe</span><i data-icon="chevron"></i>
+        </button>
+      </div>
+    </div>
+    <div id="source">
+      <div id="active"></div>
+      <pre id="numbers" aria-hidden="true"></pre>
+      <pre id="syntax" aria-hidden="true"></pre>
+      <textarea spellcheck="false" autocorrect="off" autocomplete="off" autocapitalize="off" wrap="off" aria-label="Lua source" id="code" maxlength="4161" disabled></textarea>
+    </div>
+    <div class="foot">
+      <span id="state" role="status" aria-live="polite">Starting engine</span>
+      <span id="cursor">Ln 1, Col 1</span>
+    </div>
+    <div id="issue" role="alert" hidden></div>
+    <div class="settings">
+      <div class="fields">
+        <label for="seed">Seed</label>
+        <span id="res-label">Resolution</span>
+        <div class="input">
+          <input id="seed" type="text" value="42" maxlength="9" inputmode="numeric" pattern="[0-9]{1,9}" aria-label="Seed">
+          <button id="shuffle" class="quiet square" title="Random seed" aria-label="Random seed"><i data-icon="dice"></i></button>
+        </div>
+        <div id="sizes" class="segmented" role="group" aria-labelledby="res-label">
+          <button>256</button><button aria-pressed="true">512</button><button>1024</button>
+          <button>2048</button>
+        </div>
+      </div>
+      <button id="run" disabled><i data-icon="play"></i><span>Regenerate</span><kbd>Ctrl ↵</kbd></button>
+    </div>
+  </section>
+  <section id="viewer" class="panel" aria-label="Material preview">
+    <canvas id="canvas" tabindex="0" aria-label="Drag to orbit the model or pan a texture. Scroll to zoom the model.">WebGL 2 is required.</canvas>
+    <div class="overlay top">
+      <div class="tools" id="model-tools">
+        <label class="select floating" title="Model">
+          <i id="model-icon" data-icon="sphere"></i>
+          <select id="models" aria-label="Model"></select><i data-icon="chevron"></i>
+        </label>
+        <button class="floating" id="sizing" aria-label="Object size" title="Object size" aria-expanded="false" aria-controls="dimensions">
+          <i data-icon="size"></i><span>Size</span><b>1.0</b>
+        </button>
+        <div class="floating" id="dimensions" role="group" aria-label="Object size" hidden>
+          <label><span>Size</span><input id="object-size" type="range" min="1" max="10" step="0.1" value="1" aria-label="Object size"><output for="object-size">1.0</output></label>
+          <label hidden><span></span><input id="proportion" type="range" min="60" max="140" step="5" value="100"><output for="proportion">100%</output></label>
+          <button id="reset-size" title="Reset size" aria-label="Reset size"><i data-icon="reset"></i><span>Reset size</span></button>
+        </div>
+      </div>
+      <button id="back" class="floating" hidden><i data-icon="back"></i>3D preview</button>
+      <div class="hint"><i data-icon="mouse"></i><span>Drag to orbit · Scroll to zoom</span></div>
+      <div class="tools floating">
+        <button class="square" id="wireframe" aria-label="Wireframe" title="Wireframe" aria-pressed="false"><i data-icon="wireframe"></i></button>
+        <button class="square" id="spin" aria-label="Auto rotate" title="Auto rotate" aria-pressed="false"><i data-icon="orbit"></i></button>
+        <button class="square" id="reset" aria-label="Reset camera" title="Reset camera"><i data-icon="focus"></i></button>
+        <button class="square" id="expand" aria-label="Expand preview" title="Expand preview"><i data-icon="expand"></i></button>
+      </div>
+    </div>
+    <div class="overlay bottom">
+      <button id="parallax" class="floating" aria-pressed="true" aria-label="Parallax" title="Parallax uses the height map for apparent depth. Normal mapping stays on.">
+        <i data-icon="layers"></i><span>Parallax</span><b aria-hidden="true"></b>
+      </button>
+      <div id="height-tools">
+        <button id="height-button" class="floating" aria-expanded="false" aria-controls="height-panel" title="Parallax height">
+          <span>Height</span><b>100%</b>
+        </button>
+        <div id="height-panel" class="floating">
+          <label for="parallax-height">Height</label>
+          <input id="parallax-height" type="range" min="0" max="200" step="5" value="100" aria-label="Parallax height">
+          <output for="parallax-height">100%</output>
+          <button id="reset-height" class="square" title="Reset parallax height" aria-label="Reset parallax height"><i data-icon="reset"></i></button>
+        </div>
+      </div>
+      <button id="lighting" class="floating" aria-label="Lighting" title="Lighting" aria-expanded="false" aria-controls="sun"><i data-icon="sun"></i><span>Light</span></button>
+      <div class="floating" id="sun" role="group" aria-label="Lighting">
+        <label title="Light color"><input type="color" id="color" value="#fff2d9" aria-label="Light color"></label>
+        <label title="Light direction"><i data-icon="sun"></i><span>Angle</span><input type="range" id="light" min="-160" max="160" value="-46" aria-label="Light direction"><output for="light">-46°</output></label>
+        <label title="Light strength"><span>Strength</span><input type="range" id="energy" min="0" max="5" step="0.05" value="2.05" aria-label="Light strength"><output for="energy">2.05</output></label>
+        <button id="relight" class="square" title="Reset light" aria-label="Reset light"><i data-icon="reset"></i></button>
+      </div>
+      <div id="channel" hidden></div>
+      <label class="select floating" title="Texture repeats"><i data-icon="tiles"></i>
+        <select id="tiles" aria-label="Tiling">
+          <option value="1">1×</option><option value="2">2×</option><option value="3">3×</option><option value="4">4×</option>
+        </select><i data-icon="chevron"></i>
+      </label>
+    </div>
+    <div id="veil"><div id="boot"><i data-icon="layers"></i><span>Starting Godot…</span><progress max="100" value="0"></progress></div></div>
+  </section>
+  <section id="outputs" class="panel">
+    <div class="heading">
+      <h2><i data-icon="layers"></i>Texture maps</h2>
+      <div class="metrics"><span id="resolution"></span><time id="time" hidden></time></div>
+    </div>
+    <div id="maps"></div>
+  </section>
+</main>
+<footer>
+  <a id="github" title="MapSynth Lab on GitHub" target="_blank" rel="noopener noreferrer">GitHub<i data-icon="external"></i></a>
+  <a id="godot" title="Visit Godot Engine" target="_blank" rel="noopener noreferrer">Made with Godot<i data-icon="external"></i></a>
+  <button id="credits-button" aria-haspopup="dialog" aria-controls="credits" disabled><i data-icon="info"></i>Credits</button>
+</footer>
+<dialog id="credits" aria-labelledby="credits-title">
+  <div class="heading">
+    <h2 id="credits-title"><i data-icon="info"></i>Credits</h2>
+    <button class="quiet square" id="credits-close" aria-label="Close"><i data-icon="close"></i></button>
+  </div>
+  <section id="credit-index">
+    <h3>Open-source licenses</h3>
+    <div id="credit-list"></div>
+  </section>
+  <section id="credit-detail" aria-labelledby="credit-name" hidden>
+    <button id="credit-back" aria-describedby="credit-name"><i data-icon="back"></i>Back to list</button>
+    <h3 id="credit-name"></h3>
+    <p id="credit-summary"></p>
+    <div id="credit-links"></div>
+    <label class="select control" id="notice-picker">
+      <select id="notice-select" aria-label="License or notice"></select><i data-icon="chevron"></i>
+    </label>
+    <pre id="notice" tabindex="0" role="region" aria-labelledby="credit-name" lang="en"></pre>
+  </section>
+</dialog>
+<dialog id="library" aria-labelledby="library-title">
+  <div class="heading">
+    <h2 id="library-title"><i data-icon="layers"></i>Browse recipes <small id="count" aria-live="polite"></small></h2>
+    <button class="quiet square" id="dismiss" aria-label="Close"><i data-icon="close"></i></button>
+  </div>
+  <label class="search"><i data-icon="search"></i><input type="search" id="search" autofocus placeholder="Search recipes" aria-label="Search recipes"></label>
+  <div class="collection">
+    <div id="categories" role="group" aria-label="All recipes"></div>
+    <div id="gallery"></div>
+  </div>
+</dialog>
+<dialog id="docs" aria-labelledby="docs-title">
+  <div class="heading"><h2 id="docs-title"><i data-icon="book"></i>Lua API guide</h2><button class="quiet square" id="close" aria-label="Close"><i data-icon="close"></i></button></div>
+  <article></article>
+</dialog>
+<script src="index.js"></script>
+<script type="application/json" id="locales">{"en":{"name":"English","font":"Segoe UI","strings":null},"ja":{"name":"日本語","font":"Yu Gothic UI","strings":{"MapSynth Lab · Material editor":"MapSynth Lab · マテリアルエディター","API guide":"API ガイド","Lua API guide":"Lua API ガイド","Export":"書き出し","All maps + recipe":"全マップとレシピ","Recipe":"レシピ","Lua recipe":"Lua レシピ","Lua source":"Lua ソース","Restore example":"選択中のレシピを初期状態に戻す","Example recipe":"プリセット","Browse recipes":"レシピを選ぶ","Load \u0026 bake":"読み込んで生成","Cancel":"キャンセル","Search recipes":"レシピを検索","All recipes":"すべてのレシピ","No recipes found":"一致するレシピがありません","Edited":"編集中","Starting engine":"起動中","Starting Godot…":"Godot を起動中…","Seed":"シード","Resolution":"解像度","Random seed":"シードをランダムに変更","Regenerate":"再生成","Generating…":"生成中…","Material preview":"マテリアルのプレビュー","Drag to orbit the model or pan a texture. Scroll to zoom the model.":"ドラッグでモデルを回転、またはマップを移動します。スクロールでモデルを拡大・縮小します。","WebGL 2 is required.":"WebGL 2 が必要です。","Model":"プレビュー形状","Sphere":"球体","Cube":"立方体","Cylinder":"円柱","Wall":"壁","Rock":"岩","Tree":"木","Flat ground":"地面（起伏なし）","Rolling ground":"地面（起伏あり）","Object size":"モデルのサイズ","Reset size":"サイズを戻す","Width":"幅","Wireframe":"ワイヤーフレーム","3D preview":"3D プレビュー","Auto rotate":"自動回転","Reset camera":"カメラをリセット","Expand preview":"プレビューを拡大","Exit expanded view (Esc)":"拡大表示を終了 (Esc)","Light direction":"ライトの角度","Light color":"ライトの色","Light strength":"ライトの強さ","Lighting":"ライト設定","Angle":"角度","Color":"色","Strength":"強さ","Reset light":"ライトを初期設定に戻す","Parallax":"パララックス","Parallax height":"パララックスの高さ","Reset parallax height":"パララックスの高さを戻す","Parallax uses the height map for apparent depth. Normal mapping stays on.":"高さマップで立体感を表現します。法線マップは常に有効です。","Drag to orbit · Scroll to zoom":"ドラッグで回転 · スクロールでズーム","Drag to pan":"ドラッグで移動","Tiling":"タイリング","Texture repeats":"テクスチャの繰り返し回数","Texture maps":"テクスチャマップ","Albedo":"アルベド","Normal":"法線","Roughness":"粗さ","Height":"高さ","Close":"閉じる","Ready":"完了","Changes pending":"未反映の変更あり","Recipe error":"レシピエラー","Export error":"書き出しエラー","Engine unavailable":"エンジンを起動できません","Checking recipe":"レシピを確認中","Finishing surface":"表面を仕上げ中","Packing maps":"マップを変換中","Growing rock face":"岩壁を生成中","Growing forest floor":"林床を生成中","Growing mud leaves":"泥と落ち葉を生成中","Growing bark":"樹皮を生成中","Growing gravel":"砂利を生成中","Growing sand":"砂を生成中","Growing grass":"草地を生成中","Growing leaves":"落ち葉を生成中","Blend color":"マスクで着色中","Tint":"着色中","Weather":"風化処理中","Relief":"起伏を調整中","Deposit":"高さを調整中","Enter a seed from 0 to 999999999.":"シードには 0～999999999 の整数を入力してください。","Could not create archive. Download maps individually.":"ZIP を作成できません。マップを個別に保存してください。","Could not create archive.":"ZIP を作成できません。","Cannot save to that path.":"指定先に保存できません。","Incomplete map set. Regenerate the material.":"マップが揃っていません。再生成してください。","Language":"表示言語","Light":"ライト","Reset view":"視点を戻す","Drag to orbit or pan · Scroll to zoom":"ドラッグで回転・移動 · スクロールでズーム","Save a File":"ファイルを保存","Use at most 4096 characters.":"4096 文字以内で記述してください。","Expected a saved first line like local seed, size = 73, 256.":"先頭行は local seed, size = 73, 256 の形式にしてください。","Use literal integers in the saved seed and size line, or remove it.":"先頭行の seed と size は整数で指定するか、行を削除してください。","Seed must be 0 to 999999999.":"シードは 0～999999999 の整数です。","Use plain Lua source text.":"Lua のソースをプレーンテキストで入力してください。","Simplify this recipe. It exceeds the syntax budget.":"記述量が構文の上限を超えました。レシピを簡略化してください。","Asynchronous Lua is disabled.":"Lua の非同期処理は使えません。","End with return material:bake(size).":"最後に return material:bake(size) で結果を返してください。","Use fewer local variables or arguments.":"ローカル変数または引数の数を減らしてください。","Concatenation and varargs are disabled in recipes.":"レシピでは文字列結合と可変長引数は使えません。","Table writes need a literal field name or constant index 1 to 16. Use {r, g, b} for colors.":"テーブルの書き込みには固定のフィールド名か 1～16 の定数の添字を使ってください。色は {r, g, b} で指定します。","Lua budget reached (8192 instructions or 250 ms). Check for a loop.":"Lua の上限（8192 命令または 250 ms）に達しました。ループを確認してください。","Choose a size of 256, 512, 1024 or 2048.":"解像度は 256、512、1024、2048 から選んでください。","Use one base material per recipe.":"ベースとなる素材は 1 つだけ指定してください。","Pass one options table, e.g. { seed = 42 }.":"オプションは { seed = 42 } のように 1 つのテーブルで渡してください。","Pass options as { seed = 42 }.":"オプションは { seed = 42 } の形式で渡してください。","Use named options, e.g. { seed = 42 }.":"オプションは { seed = 42 } のように名前を付けてください。","Use up to three masks.":"マスクは最大 3 個です。","Use mapsynth.edges(cells, width) with optional warp.":"mapsynth.edges(cells, width) を使ってください。第 3 引数でゆがみを指定できます。","Edge width":"境界の幅","Warp":"ゆがみ","Use mapsynth.fbm(cells, octaves) or add a third argument for vertical cells.":"mapsynth.fbm(cells, octaves) を使ってください。第 3 引数で縦のセル数を指定できます。","Bake once, at the end of the recipe.":"bake はレシピの最後に 1 回だけ呼び出してください。","Use material:bake(size).":"material:bake(size) の形式で呼び出してください。","Use at most eight surface operations.":"表面の操作は最大 8 回です。","Use blend_color(mask, {r,g,b}, strength).":"blend_color(mask, {r,g,b}, strength) の形式で指定してください。","Create a mask with mapsynth.fbm or mapsynth.edges first.":"先に mapsynth.fbm または mapsynth.edges でマスクを作成してください。","Expected a mask from mapsynth.fbm or mapsynth.edges.":"mapsynth.fbm または mapsynth.edges で作成したマスクを渡してください。","Pass {r,g,b} and an optional strength.":"{r,g,b} と任意の強さを指定してください。","Use a linear RGB table, e.g. {0.4, 0.2, 0.1}.":"リニア RGB のテーブルを使ってください。例 {0.4, 0.2, 0.1}","Pass a roughness, optional weight and optional mask.":"粗さを指定してください。重みとマスクは省略可能です。","Use deposit(mask, millimeters).":"deposit(mask, millimeters) の形式で指定してください。","Cells":"セル数","Octaves":"オクターブ数","Red":"赤","Green":"緑","Blue":"青","Weight":"重み","Size":"サイズ","Inspect {name}":"{name}を表示","Download {name}":"{name}を保存","Ln {line}, Col {column}":"{line} 行 {column} 列","Last bake":"前回の生成","{compute} compute · {elapsed} including frame waits":"計算 {compute} · フレーム待ちを含む合計 {elapsed}","%d²   ·   %d ms CPU   ·   %d ms":"%d²   ·   %d ms CPU   ·   %d ms","Could not start Godot. Check that WebGL 2 and WebAssembly are enabled.":"Godot を起動できません。WebGL 2 と WebAssembly が有効か確認してください。","Adjusting roughness":"粗さを調整中","{name} must be an integer from {min} to {max}.":"{name} は {min}～{max} の整数で指定してください。","{name} must be a number from {min} to {max}.":"{name} は {min}～{max} の数値で指定してください。","Unknown {material} option \u0027{option}\u0027. See the API guide.":"{material} にオプション「{option}」はありません。API ガイドを確認してください。","Call {method} on the base material with a colon.":"{method} はベース素材に対してコロンで呼び出してください。","Use material:{method}(...)":"material:{method}(...) の形式で呼び出してください。","Pass one number to {method}.":"{method} に数値を 1 つ渡してください。","Line {line} · {reason}":"{line} 行目 · {reason}","\u0027{field}\u0027 is nil. Check function and variable names.":"「{field}」 が nil です。関数名や変数名を確認してください。","The value is nil. Check function and variable names.":"値 が nil です。関数名や変数名を確認してください。","\u003ceof\u003e":"入力の末尾","{expected} expected near {near}":"{near} の付近に {expected} が必要です。","Syntax error near {near}. Check brackets and separators.":"{near} の付近で構文エラーが発生しました。括弧や区切りを確認してください。","Cannot evaluate the Lua expression. Check types, operators and syntax.":"Lua の式を評価できません。値の型・演算子・構文を確認してください。","Cannot process the recipe. Check Lua code and arguments.":"レシピを処理できません。Lua の記述と引数を確認してください。","Credits":"クレジット","Open-source licenses":"オープンソースライセンス","Back to list":"一覧に戻る","License or notice":"ライセンス・表記","Source code":"ソースコード","Corresponding source":"対応ソース","Original MapSynth":"原作 MapSynth","Windows template":"Windows テンプレート","Attribution":"帰属表示","Third-party notices":"サードパーティの表記","Component copyrights":"コンポーネント別の著作権表示","Third-party licenses":"サードパーティのライセンス","Zstandard · Notices":"Zstandard · 表記","DnZstd · Notices":"DnZstd · 表記","Copyright \u0026 Warranty":"著作権と保証","MapSynth Lab on GitHub":"GitHub で MapSynth Lab を見る","Visit Godot Engine":"Godot Engine 公式サイト","Material editor by Takuma Komatsu":"Takuma Komatsu 制作のマテリアルエディター","A modified C# port of MapSynth by xirtus. The corresponding source, including changes, is available under MPL-2.0.":"xirtus の MapSynth を改変した C# 移植版です。変更を含む対応ソースを MPL-2.0 で入手できます。","Godot Engine and third-party libraries":"Godot Engine とサードパーティライブラリ","C# to C++ compiler and runtime":"C# を C++ に変換するコンパイラとランタイム","Lua interpreter for recipes":"レシピを実行する Lua インタープリター",".NET libraries and third-party notices":".NET ライブラリとサードパーティの表記","Core library used by dn2cpp":"dn2cpp が使用する基本ライブラリ","Garbage collector based on the Unity fork, modified by dn2cpp":"Unity フォークを dn2cpp が改変したガベージコレクター","Vector operations for the runtime":"ランタイムのベクトル演算","Compression libraries and the C# port":"圧縮ライブラリと C# 移植版","Brotli compression library":"Brotli 圧縮ライブラリ","Web runtime, musl and LLVM runtime libraries":"Web ランタイム、musl、LLVM ランタイムライブラリ","Windows runtime networking library":"Windows ランタイムの通信ライブラリ","TLS library for libcurl on Windows":"Windows 版 libcurl の TLS ライブラリ","HTTP/2 library for libcurl on Windows":"Windows 版 libcurl の HTTP/2 ライブラリ"}},"zh-Hans":{"name":"简体中文","font":"Microsoft YaHei UI","strings":{"MapSynth Lab · Material editor":"MapSynth Lab · 材质编辑器","API guide":"API 指南","Lua API guide":"Lua API 指南","Export":"导出","All maps + recipe":"全部贴图和配方","Recipe":"配方","Lua recipe":"Lua 配方","Lua source":"Lua 源代码","Restore example":"将当前配方恢复到初始状态","Example recipe":"示例配方","Browse recipes":"浏览配方","Load \u0026 bake":"加载并烘焙","Cancel":"取消","Search recipes":"搜索配方","All recipes":"全部配方","No recipes found":"找不到匹配的配方","Edited":"已修改","Starting engine":"正在启动引擎","Starting Godot…":"正在启动 Godot…","Seed":"种子","Resolution":"分辨率","Random seed":"随机生成种子","Regenerate":"重新生成","Generating…":"正在生成…","Material preview":"材质预览","Drag to orbit the model or pan a texture. Scroll to zoom the model.":"拖动可旋转查看模型或平移贴图。用滚轮可缩放模型。","WebGL 2 is required.":"需要 WebGL 2 支持。","Model":"预览模型","Sphere":"球体","Cube":"立方体","Cylinder":"圆柱体","Wall":"墙面","Rock":"岩石","Tree":"树木","Flat ground":"平坦地面","Rolling ground":"起伏地面","Object size":"模型尺寸","Reset size":"重置尺寸","Width":"宽度","Wireframe":"线框","3D preview":"3D 预览","Auto rotate":"自动旋转","Reset camera":"重置相机","Expand preview":"放大预览","Exit expanded view (Esc)":"退出放大预览 (Esc)","Light direction":"光照方向","Light color":"灯光颜色","Light strength":"灯光强度","Lighting":"灯光设置","Angle":"角度","Color":"颜色","Strength":"强度","Reset light":"重置灯光","Parallax":"视差","Parallax height":"视差高度","Reset parallax height":"重置视差高度","Parallax uses the height map for apparent depth. Normal mapping stays on.":"视差利用高度贴图模拟表面凹凸。法线贴图始终生效。","Drag to orbit · Scroll to zoom":"拖动旋转 · 滚轮缩放","Drag to pan":"拖动平移","Tiling":"平铺","Texture repeats":"贴图平铺次数","Texture maps":"纹理贴图","Albedo":"反照率","Normal":"法线","Roughness":"粗糙度","Height":"高度","Close":"关闭","Ready":"已就绪","Changes pending":"有未应用的更改","Recipe error":"配方错误","Export error":"导出失败","Engine unavailable":"无法启动引擎","Checking recipe":"正在检查配方","Finishing surface":"正在处理表面细节","Packing maps":"正在编码贴图","Growing rock face":"正在生成岩壁","Growing forest floor":"正在生成森林地表","Growing mud leaves":"正在生成泥地落叶","Growing bark":"正在生成树皮","Growing gravel":"正在生成砾石","Growing sand":"正在生成沙地","Growing grass":"正在生成草地","Growing leaves":"正在生成落叶","Blend color":"正在按遮罩混色","Tint":"正在为表面着色","Weather":"正在模拟风化","Relief":"正在调整表面起伏","Deposit":"正在调整遮罩区域的高度","Enter a seed from 0 to 999999999.":"请输入 0 到 999999999 之间的整数作为种子。","Could not create archive. Download maps individually.":"无法创建 ZIP 压缩包。请逐张下载贴图。","Could not create archive.":"无法创建 ZIP 压缩包。","Cannot save to that path.":"无法保存到指定路径。","Incomplete map set. Regenerate the material.":"贴图不全。请重新生成材质。","Language":"界面语言","Light":"灯光","Reset view":"重置视角","Drag to orbit or pan · Scroll to zoom":"拖动旋转或平移 · 滚轮缩放","Save a File":"保存文件","Use at most 4096 characters.":"配方最多可写 4096 个字符。","Expected a saved first line like local seed, size = 73, 256.":"已保存配方的首行格式应为 local seed, size = 73, 256。","Use literal integers in the saved seed and size line, or remove it.":"请在首行直接写出 seed 和 size 的整数值，或删除该行。","Seed must be 0 to 999999999.":"种子必须是 0 到 999999999 之间的整数。","Use plain Lua source text.":"请用纯文本输入 Lua 源代码。","Simplify this recipe. It exceeds the syntax budget.":"配方的语法过于复杂，请简化后重试。","Asynchronous Lua is disabled.":"不支持异步执行 Lua 代码。","End with return material:bake(size).":"请用 return material:bake(size) 结束配方。","Use fewer local variables or arguments.":"请减少局部变量或参数的数量。","Concatenation and varargs are disabled in recipes.":"配方中不能拼接字符串或使用可变参数。","Table writes need a literal field name or constant index 1 to 16. Use {r, g, b} for colors.":"写入表时，请直接写出字段名，或使用 1 到 16 的常量索引。颜色用 {r, g, b} 表示。","Lua budget reached (8192 instructions or 250 ms). Check for a loop.":"Lua 已达到执行上限（8192 条指令或 250 ms）。请检查循环是否能正常结束。","Choose a size of 256, 512, 1024 or 2048.":"请选择 256、512、1024 或 2048 作为分辨率。","Use one base material per recipe.":"每个配方只能使用一种基础材质。","Pass one options table, e.g. { seed = 42 }.":"只能传入一个选项表，例如 { seed = 42 }。","Pass options as { seed = 42 }.":"请按 { seed = 42 } 的格式传入选项。","Use named options, e.g. { seed = 42 }.":"请为选项指定名称，例如 { seed = 42 }。","Use up to three masks.":"最多可使用 3 个遮罩。","Use mapsynth.edges(cells, width) with optional warp.":"请使用 mapsynth.edges(cells, width)，也可传入第三个参数 warp。","Edge width":"边界宽度","Warp":"扭曲程度","Use mapsynth.fbm(cells, octaves) or add a third argument for vertical cells.":"请使用 mapsynth.fbm(cells, octaves)，也可用第三个参数指定纵向网格数。","Bake once, at the end of the recipe.":"请只在配方末尾调用一次 bake。","Use material:bake(size).":"请使用 material:bake(size)。","Use at most eight surface operations.":"最多可对表面执行 8 次操作。","Use blend_color(mask, {r,g,b}, strength).":"请使用 blend_color(mask, {r,g,b}, strength)。","Create a mask with mapsynth.fbm or mapsynth.edges first.":"请先用 mapsynth.fbm 或 mapsynth.edges 创建遮罩。","Expected a mask from mapsynth.fbm or mapsynth.edges.":"请传入由 mapsynth.fbm 或 mapsynth.edges 创建的遮罩。","Pass {r,g,b} and an optional strength.":"请传入 {r,g,b}，强度参数 strength 可省略。","Use a linear RGB table, e.g. {0.4, 0.2, 0.1}.":"请用表指定线性 RGB 颜色，例如 {0.4, 0.2, 0.1}。","Pass a roughness, optional weight and optional mask.":"请指定粗糙度。权重 weight 和遮罩 mask 均可省略。","Use deposit(mask, millimeters).":"请使用 deposit(mask, millimeters)。","Cells":"网格数","Octaves":"噪声层数","Red":"红色","Green":"绿色","Blue":"蓝色","Weight":"权重","Size":"尺寸","Inspect {name}":"查看{name}贴图","Download {name}":"下载{name}贴图","Ln {line}, Col {column}":"第 {line} 行，第 {column} 列","Last bake":"上次烘焙","{compute} compute · {elapsed} including frame waits":"计算用时 {compute} · 总用时 {elapsed}（含等待下一帧的时间）","%d²   ·   %d ms CPU   ·   %d ms":"%d²   ·   CPU %d ms   ·   共 %d ms","Could not start Godot. Check that WebGL 2 and WebAssembly are enabled.":"无法启动 Godot。请检查是否已启用 WebGL 2 和 WebAssembly。","Adjusting roughness":"正在调整粗糙度","{name} must be an integer from {min} to {max}.":"{name} 必须是 {min} 到 {max} 之间的整数。","{name} must be a number from {min} to {max}.":"{name} 必须是 {min} 到 {max} 之间的数值。","Unknown {material} option \u0027{option}\u0027. See the API guide.":"{material} 不支持选项“{option}”。请参阅 API 指南。","Call {method} on the base material with a colon.":"请用冒号 (:) 调用基础材质的 {method} 方法。","Use material:{method}(...)":"请使用 material:{method}(...) 的调用格式。","Pass one number to {method}.":"请给 {method} 传入一个数值。","Line {line} · {reason}":"第 {line} 行 · {reason}","\u0027{field}\u0027 is nil. Check function and variable names.":"“{field}”的值为 nil。请检查函数名和变量名。","The value is nil. Check function and variable names.":"值为 nil。请检查函数名和变量名。","\u003ceof\u003e":"输入末尾","{expected} expected near {near}":"在{near}附近缺少 {expected}。","Syntax error near {near}. Check brackets and separators.":"{near}附近有语法错误。请检查括号和分隔符。","Cannot evaluate the Lua expression. Check types, operators and syntax.":"无法计算 Lua 表达式的值。请检查数据类型、运算符和语法。","Cannot process the recipe. Check Lua code and arguments.":"无法处理配方。请检查 Lua 代码和参数。","Credits":"制作人员与许可","Open-source licenses":"开源许可证","Back to list":"返回列表","License or notice":"许可证或声明","Source code":"源代码","Corresponding source":"对应源代码","Original MapSynth":"原版 MapSynth","Windows template":"Windows 模板","Attribution":"署名信息","Third-party notices":"第三方声明","Component copyrights":"各组件的版权声明","Third-party licenses":"第三方许可证","Zstandard · Notices":"Zstandard · 声明","DnZstd · Notices":"DnZstd · 声明","Copyright \u0026 Warranty":"版权和担保","MapSynth Lab on GitHub":"在 GitHub 上查看 MapSynth Lab","Visit Godot Engine":"访问 Godot 引擎官网","Material editor by Takuma Komatsu":"Takuma Komatsu 开发的材质编辑器","A modified C# port of MapSynth by xirtus. The corresponding source, including changes, is available under MPL-2.0.":"基于 xirtus 的 MapSynth 修改并移植到 C#。可按 MPL-2.0 获取含修改的对应源代码。","Godot Engine and third-party libraries":"Godot 引擎及第三方库","C# to C++ compiler and runtime":"C# 到 C++ 编译器及运行时","Lua interpreter for recipes":"配方使用的 Lua 解释器",".NET libraries and third-party notices":".NET 库及第三方声明","Core library used by dn2cpp":"dn2cpp 使用的核心库","Garbage collector based on the Unity fork, modified by dn2cpp":"dn2cpp 基于 Unity 分支修改的垃圾回收器","Vector operations for the runtime":"运行时的向量运算","Compression libraries and the C# port":"压缩库及其 C# 移植版","Brotli compression library":"Brotli 压缩库","Web runtime, musl and LLVM runtime libraries":"Web 运行时、musl 和 LLVM 运行时库","Windows runtime networking library":"Windows 运行时网络库","TLS library for libcurl on Windows":"Windows 版 libcurl 使用的 TLS 库","HTTP/2 library for libcurl on Windows":"Windows 版 libcurl 使用的 HTTP/2 库"}},"zh-Hant":{"name":"繁體中文","font":"Microsoft JhengHei UI","strings":{"MapSynth Lab · Material editor":"MapSynth Lab · 材質編輯器","API guide":"API 指南","Lua API guide":"Lua API 指南","Export":"匯出","All maps + recipe":"所有貼圖與配方","Recipe":"配方","Lua recipe":"Lua 配方","Lua source":"Lua 原始碼","Restore example":"將目前的配方還原為初始狀態","Example recipe":"範例配方","Browse recipes":"瀏覽配方","Load \u0026 bake":"載入並烘焙","Cancel":"取消","Search recipes":"搜尋配方","All recipes":"所有配方","No recipes found":"找不到符合的配方","Edited":"已修改","Starting engine":"正在啟動引擎","Starting Godot…":"正在啟動 Godot…","Seed":"種子","Resolution":"解析度","Random seed":"隨機產生種子","Regenerate":"重新產生","Generating…":"正在產生…","Material preview":"材質預覽","Drag to orbit the model or pan a texture. Scroll to zoom the model.":"拖曳可旋轉檢視模型或平移貼圖。使用滾輪可縮放模型。","WebGL 2 is required.":"需要支援 WebGL 2。","Model":"預覽模型","Sphere":"球體","Cube":"立方體","Cylinder":"圓柱體","Wall":"牆面","Rock":"岩石","Tree":"樹木","Flat ground":"平坦地面","Rolling ground":"起伏地面","Object size":"模型尺寸","Reset size":"重設尺寸","Width":"寬度","Wireframe":"線框","3D preview":"3D 預覽","Auto rotate":"自動旋轉","Reset camera":"重設攝影機","Expand preview":"放大預覽","Exit expanded view (Esc)":"結束放大預覽 (Esc)","Light direction":"光照方向","Light color":"燈光顏色","Light strength":"燈光強度","Lighting":"燈光設定","Angle":"角度","Color":"顏色","Strength":"強度","Reset light":"重設燈光","Parallax":"視差","Parallax height":"視差高度","Reset parallax height":"重設視差高度","Parallax uses the height map for apparent depth. Normal mapping stays on.":"視差利用高度貼圖模擬表面凹凸。法線貼圖始終生效。","Drag to orbit · Scroll to zoom":"拖曳旋轉 · 滾輪縮放","Drag to pan":"拖曳平移","Tiling":"平鋪","Texture repeats":"貼圖重複次數","Texture maps":"紋理貼圖","Albedo":"反照率","Normal":"法線","Roughness":"粗糙度","Height":"高度","Close":"關閉","Ready":"已就緒","Changes pending":"有尚未套用的變更","Recipe error":"配方錯誤","Export error":"匯出失敗","Engine unavailable":"無法啟動引擎","Checking recipe":"正在檢查配方","Finishing surface":"正在處理表面細節","Packing maps":"正在編碼貼圖","Growing rock face":"正在產生岩壁","Growing forest floor":"正在產生森林地表","Growing mud leaves":"正在產生泥地落葉","Growing bark":"正在產生樹皮","Growing gravel":"正在產生礫石","Growing sand":"正在產生沙地","Growing grass":"正在產生草地","Growing leaves":"正在產生落葉","Blend color":"正在依遮罩混色","Tint":"正在為表面上色","Weather":"正在模擬風化","Relief":"正在調整表面起伏","Deposit":"正在調整遮罩範圍內的高度","Enter a seed from 0 to 999999999.":"請輸入 0 到 999999999 之間的整數作為種子。","Could not create archive. Download maps individually.":"無法建立 ZIP 壓縮檔。請逐張下載貼圖。","Could not create archive.":"無法建立 ZIP 壓縮檔。","Cannot save to that path.":"無法儲存到指定路徑。","Incomplete map set. Regenerate the material.":"貼圖不完整。請重新產生材質。","Language":"介面語言","Light":"燈光","Reset view":"重設視角","Drag to orbit or pan · Scroll to zoom":"拖曳旋轉或平移 · 滾輪縮放","Save a File":"儲存檔案","Use at most 4096 characters.":"配方最多可輸入 4096 個字元。","Expected a saved first line like local seed, size = 73, 256.":"已儲存配方的第一行應採用 local seed, size = 73, 256 的格式。","Use literal integers in the saved seed and size line, or remove it.":"請在第一行直接填入 seed 和 size 的整數值，或刪除該行。","Seed must be 0 to 999999999.":"種子必須是 0 到 999999999 之間的整數。","Use plain Lua source text.":"請以純文字輸入 Lua 原始碼。","Simplify this recipe. It exceeds the syntax budget.":"配方的語法過於複雜，請簡化後再試。","Asynchronous Lua is disabled.":"不支援非同步執行 Lua 程式碼。","End with return material:bake(size).":"請在配方結尾寫上 return material:bake(size)。","Use fewer local variables or arguments.":"請減少區域變數或引數的數量。","Concatenation and varargs are disabled in recipes.":"配方中無法串接字串或使用可變長度引數。","Table writes need a literal field name or constant index 1 to 16. Use {r, g, b} for colors.":"寫入表格時，請直接寫出欄位名稱，或使用 1 到 16 的常數索引。顏色請用 {r, g, b} 表示。","Lua budget reached (8192 instructions or 250 ms). Check for a loop.":"Lua 已達執行上限（8192 條指令或 250 ms）。請檢查迴圈能否正常結束。","Choose a size of 256, 512, 1024 or 2048.":"解析度請選擇 256、512、1024 或 2048。","Use one base material per recipe.":"每個配方只能使用一種基礎材質。","Pass one options table, e.g. { seed = 42 }.":"只能傳入一個選項表，例如 { seed = 42 }。","Pass options as { seed = 42 }.":"請以 { seed = 42 } 的格式傳入選項。","Use named options, e.g. { seed = 42 }.":"請為選項指定名稱，例如 { seed = 42 }。","Use up to three masks.":"最多可使用 3 個遮罩。","Use mapsynth.edges(cells, width) with optional warp.":"請使用 mapsynth.edges(cells, width)，也可傳入第三個引數 warp。","Edge width":"邊界寬度","Warp":"扭曲程度","Use mapsynth.fbm(cells, octaves) or add a third argument for vertical cells.":"請使用 mapsynth.fbm(cells, octaves)，也可用第三個引數指定垂直方向的網格數。","Bake once, at the end of the recipe.":"請只在配方結尾呼叫一次 bake。","Use material:bake(size).":"請使用 material:bake(size)。","Use at most eight surface operations.":"最多可對表面執行 8 次操作。","Use blend_color(mask, {r,g,b}, strength).":"請使用 blend_color(mask, {r,g,b}, strength)。","Create a mask with mapsynth.fbm or mapsynth.edges first.":"請先用 mapsynth.fbm 或 mapsynth.edges 建立遮罩。","Expected a mask from mapsynth.fbm or mapsynth.edges.":"請傳入以 mapsynth.fbm 或 mapsynth.edges 建立的遮罩。","Pass {r,g,b} and an optional strength.":"請傳入 {r,g,b}，強度引數 strength 可省略。","Use a linear RGB table, e.g. {0.4, 0.2, 0.1}.":"請用表格指定線性 RGB 顏色，例如 {0.4, 0.2, 0.1}。","Pass a roughness, optional weight and optional mask.":"請指定粗糙度。權重 weight 和遮罩 mask 皆可省略。","Use deposit(mask, millimeters).":"請使用 deposit(mask, millimeters)。","Cells":"網格數","Octaves":"雜訊層數","Red":"紅色","Green":"綠色","Blue":"藍色","Weight":"權重","Size":"尺寸","Inspect {name}":"檢視{name}貼圖","Download {name}":"下載{name}貼圖","Ln {line}, Col {column}":"第 {line} 行，第 {column} 欄","Last bake":"上次烘焙","{compute} compute · {elapsed} including frame waits":"計算耗時 {compute} · 總耗時 {elapsed}（含等候下一影格的時間）","%d²   ·   %d ms CPU   ·   %d ms":"%d²   ·   CPU %d ms   ·   共 %d ms","Could not start Godot. Check that WebGL 2 and WebAssembly are enabled.":"無法啟動 Godot。請確認已啟用 WebGL 2 和 WebAssembly。","Adjusting roughness":"正在調整粗糙度","{name} must be an integer from {min} to {max}.":"{name} 必須是 {min} 到 {max} 之間的整數。","{name} must be a number from {min} to {max}.":"{name} 必須是 {min} 到 {max} 之間的數值。","Unknown {material} option \u0027{option}\u0027. See the API guide.":"{material} 不支援「{option}」選項。請參閱 API 指南。","Call {method} on the base material with a colon.":"請用冒號 (:) 呼叫基礎材質的 {method} 方法。","Use material:{method}(...)":"請用 material:{method}(...) 的格式呼叫。","Pass one number to {method}.":"請傳入一個數值給 {method}。","Line {line} · {reason}":"第 {line} 行 · {reason}","\u0027{field}\u0027 is nil. Check function and variable names.":"「{field}」的值為 nil。請檢查函式與變數名稱。","The value is nil. Check function and variable names.":"值為 nil。請檢查函式與變數名稱。","\u003ceof\u003e":"輸入結尾","{expected} expected near {near}":"在{near}附近缺少 {expected}。","Syntax error near {near}. Check brackets and separators.":"{near}附近有語法錯誤。請檢查括號和分隔符號。","Cannot evaluate the Lua expression. Check types, operators and syntax.":"無法計算 Lua 運算式的值。請檢查資料型別、運算子與語法。","Cannot process the recipe. Check Lua code and arguments.":"無法處理配方。請檢查 Lua 程式碼與引數。","Credits":"製作人員與授權","Open-source licenses":"開放原始碼授權條款","Back to list":"返回清單","License or notice":"授權條款或聲明","Source code":"原始碼","Corresponding source":"對應原始碼","Original MapSynth":"原版 MapSynth","Windows template":"Windows 範本","Attribution":"署名資訊","Third-party notices":"第三方聲明","Component copyrights":"各元件的著作權聲明","Third-party licenses":"第三方授權條款","Zstandard · Notices":"Zstandard · 聲明","DnZstd · Notices":"DnZstd · 聲明","Copyright \u0026 Warranty":"著作權與擔保","MapSynth Lab on GitHub":"在 GitHub 上查看 MapSynth Lab","Visit Godot Engine":"前往 Godot 引擎官網","Material editor by Takuma Komatsu":"Takuma Komatsu 開發的材質編輯器","A modified C# port of MapSynth by xirtus. The corresponding source, including changes, is available under MPL-2.0.":"以 xirtus 的 MapSynth 為基礎修改並移植至 C#。可依 MPL-2.0 取得含修改的對應原始碼。","Godot Engine and third-party libraries":"Godot 引擎與第三方函式庫","C# to C++ compiler and runtime":"C# 至 C++ 編譯器與執行階段","Lua interpreter for recipes":"配方使用的 Lua 直譯器",".NET libraries and third-party notices":".NET 函式庫與第三方聲明","Core library used by dn2cpp":"dn2cpp 使用的核心函式庫","Garbage collector based on the Unity fork, modified by dn2cpp":"dn2cpp 以 Unity 分支為基礎修改的記憶體回收器","Vector operations for the runtime":"執行階段的向量運算","Compression libraries and the C# port":"壓縮函式庫及其 C# 移植版","Brotli compression library":"Brotli 壓縮函式庫","Web runtime, musl and LLVM runtime libraries":"Web 執行階段、musl 與 LLVM 執行階段函式庫","Windows runtime networking library":"Windows 執行階段網路函式庫","TLS library for libcurl on Windows":"Windows 版 libcurl 使用的 TLS 函式庫","HTTP/2 library for libcurl on Windows":"Windows 版 libcurl 使用的 HTTP/2 函式庫"}}}</script>
+<script src="lab.js"></script>
+<script type="module">
+try {
+  const engine = new Engine({"args":[],"canvasResizePolicy":0,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":1505164,"index.wasm":1330807},"focusCanvas":false,"gdextensionLibs":["libdn2cpp.wasm"],"godotPoolSize":4});
+  const missing = Engine.getMissingFeatures({threads:false});
+  if (missing.length) throw Error(missing.join('\n'));
+  await engine.startGame({onProgress:(n,total)=>{
+    if(total>0) document.querySelector('progress').value = 80*n/total;
+  }});
+  window.dispatchEvent(new Event('resize'));
+} catch(e) {
+  console.error(e);
+  mapLab.fail(String(e));
+}
+</script>
+</body>
+</html>
+
