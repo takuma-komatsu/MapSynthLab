@@ -1,3 +1,10 @@
+@font-face {
+  font-family:"JetBrains Mono";
+  src:url("JetBrainsMono-Regular.woff2") format("woff2");
+  font-weight:400;
+  font-style:normal;
+  font-display:swap;
+}
 * { box-sizing:border-box }
 :root {
   color-scheme:dark;
@@ -8,7 +15,7 @@
   --muted:#a2a7b2;
   --accent:#bcf58b;
   --ui:var(--family,"Segoe UI"),"Segoe UI","Yu Gothic UI",Meiryo,"Microsoft YaHei UI","Microsoft JhengHei UI",system-ui,sans-serif;
-  --mono:"Cascadia Mono",Consolas,"Liberation Mono",var(--ui),monospace;
+  --mono:"JetBrains Mono",Menlo,Monaco,"Cascadia Mono",Consolas,"Liberation Mono","Courier New",monospace;
   --space:clamp(14px,1.45vw,26px);
   --gap:clamp(12px,1.12vw,20px);
   --pad:clamp(14px,1.32vw,24px);
@@ -96,13 +103,16 @@ option { color:var(--ink); background:#202228 }
   border-block:1px solid var(--line);
   flex:1; min-height:105px; position:relative; overflow:hidden;
   font:clamp(14px,1.05vw,17px)/var(--line-height) var(--mono);
-  font-variant-ligatures:none;
   tab-size:4;
 }
 #source pre,#code {
   position:absolute; margin:0; overflow:hidden; white-space:pre; font:inherit;
   inset:0; padding:var(--top) 16px var(--top) var(--start);
   background:transparent; border:0; text-align:left; letter-spacing:0; tab-size:inherit;
+  /* Match JetBrains Mono's 0.6em cell while the local font loads. */
+  font-size-adjust:ch-width .6;
+  font-kerning:none; font-variant-ligatures:none; font-feature-settings:"liga" 0,"calt" 0;
+  font-synthesis:none;
 }
 #code {
   width:100%; height:100%; color:transparent; -webkit-text-fill-color:transparent;
@@ -116,7 +126,7 @@ option { color:var(--ink); background:#202228 }
 #source:focus-within #active { display:block }
 #numbers .current { color:#d4dbe9 }
 #syntax { color:#d6dee7; pointer-events:none }
-.comment { color:#819086; font-style:italic }
+.comment { color:#819086 }
 .keyword { color:#c6a2ff }
 .api { color:#95dbef }
 .method { color:#bce992 }

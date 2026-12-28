@@ -322,6 +322,15 @@
   code.addEventListener('input', () => {highlight();dirty();});
   code.addEventListener('scroll', sync);
   code.addEventListener('selectionchange',caret);
+  // The textarea's scrollbars can reduce the viewport in either direction.
+  new ResizeObserver(() => {
+    const width = code.clientWidth, height = code.clientHeight;
+    $('syntax').style.width = width+'px';
+    $('syntax').style.height = $('numbers').style.height = height+'px';
+    sync();
+  }).observe(code);
+  // Font swaps can shift the overlay's scroll position without resizing the textarea.
+  document.fonts.addEventListener('loadingdone',sync);
   // Godot cancels canvas keydowns. Leave Tab and Shift+Tab to the browser.
   $('canvas').addEventListener('keydown', e => {
     if (e.key === 'Tab' && !e.isComposing && !e.altKey && !e.ctrlKey && !e.metaKey)
