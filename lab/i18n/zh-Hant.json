@@ -181,6 +181,7 @@
     "Godot Engine and third-party libraries": "Godot 引擎與第三方函式庫",
     "C# to C++ compiler and runtime": "C# 至 C++ 編譯器與執行階段",
     "Lua interpreter for recipes": "配方使用的 Lua 直譯器",
+    "Monospaced font for the Lua editor": "Lua 編輯器使用的等寬字型",
     ".NET libraries and third-party notices": ".NET 函式庫與第三方聲明",
     "Core library used by dn2cpp": "dn2cpp 使用的核心函式庫",
     "Garbage collector based on the Unity fork, modified by dn2cpp": "dn2cpp 以 Unity 分支為基礎修改的記憶體回收器",

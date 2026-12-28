@@ -10,6 +10,8 @@ const load = async name => JSON.parse(await readFile('lab/'+name+'.json','utf8')
 const locales = await load('locales');
 const {components} = await load('credits');
 const entries = components.filter(c=>!c.platform || c.platform==='web');
+const font = entries.findIndex(c=>c.documents['SIL OFL 1.1']==='JetBrainsMono.txt');
+assert(font>=0,'Missing JetBrains Mono license');
 const sha = text=>createHash('sha256').update(text).digest('hex');
 await chromeTest(async ({send,until,evaluate,shot,resize,log,record,requests,url})=>{
   const page = code => evaluate('(()=>{const $=s=>document.querySelector(s);'+code+'})()');
@@ -76,6 +78,11 @@ await chromeTest(async ({send,until,evaluate,shot,resize,log,record,requests,url
     await key('End',35);
     await until(()=>page('const d=$("#notice");return d.scrollTop>1000 && d.scrollTop+d.clientHeight>=d.scrollHeight-1'));
     await shot('notices-end-'+tag);
+    await page('$("#credit-back").click()');
+    await page('$("#credit-list").children['+font+'].click()');
+    assert.equal(await page('return $("#credit-summary").textContent'),t(entries[font].summary));
+    assert.equal(await notice(),await readFile('lab/licenses/JetBrainsMono.txt','utf8'));
+    await shot('font-license-'+tag);
     await page('$("#credit-back").click()');
     if (tag==='en') {
       let count=0;

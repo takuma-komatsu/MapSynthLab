@@ -409,6 +409,15 @@ static func _languages(lab, path: String) -> bool:
                 return false
         if ui.code.text != source or ui.code.get_caret_column() != caret or lab.maps[0] != original or lab.last_source != baked or lab.busy:
             return false
+        var font: Font = ui.code.get_theme_font("font")
+        if font.get_font_name() != "JetBrains Mono" or font.get_string_size("iiii").x != font.get_string_size("WWWW").x:
+            push_error("Expected monospaced JetBrains Mono in CodeEdit")
+            return false
+        for character in "下書き注释註解":
+            if not font.has_char(character.unicode_at(0)):
+                push_error("Missing editor fallback glyph ", id, " ", character)
+                return false
+        print("LAB PASS CodeEdit ", id, " ", font.get_font_name(), " and CJK fallback")
         var glyphs := {}
         var content := JSON.stringify(locales[id]) + FileAccess.get_file_as_string("res://i18n/%s.json" % id)
         for character in content:
