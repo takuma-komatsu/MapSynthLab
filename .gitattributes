@@ -2,5 +2,7 @@
 *.sln text eol=crlf
 *.png binary
 *.wasm binary
+*.woff2 binary
+*.ttf binary
 # Preserve notices exactly as published, including whitespace.
 lab/licenses/*.txt -text -whitespace

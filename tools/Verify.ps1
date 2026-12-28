@@ -44,11 +44,12 @@ function Test-WebArtifacts {
         }
     } finally { $zip.Dispose() }
     Assert-LabHash "$Web/libdn2cpp.wasm" (Get-FileHash "$mono/dn2cpp/stage/web-ExportRelease-win-x64/libdn2cpp.wasm").Hash
-    foreach ($name in 'lab.js','lab.css') { Assert-LabHash "$Web/$name" (Get-FileHash "browser/$name").Hash }
-    $files = Get-ChildItem -LiteralPath $Web -File
+    $browser = 'lab.js','lab.css','JetBrainsMono-Regular.woff2','JetBrainsMono-Italic.woff2'
+    foreach ($name in $browser) { Assert-LabHash "$Web/$name" (Get-FileHash "browser/$name").Hash }
+    $files = Get-ChildItem -LiteralPath $Web -Force
     $allowed = 'index.html','index.png','index.pck','index.wasm','index.side.wasm','index.js',
-        'index.audio.worklet.js','index.audio.position.worklet.js','libdn2cpp.wasm','lab.css','lab.js'
-    if (Compare-Object $files.Name $allowed) { throw 'Unexpected export contents' }
+        'index.audio.worklet.js','index.audio.position.worklet.js','libdn2cpp.wasm'
+    if (Compare-Object $files.Name ($allowed + $browser) -CaseSensitive) { throw 'Unexpected export contents' }
     foreach ($file in $files) { "$($file.Name) $($file.Length) bytes" }
     $wasm = $files | Where-Object Extension -eq '.wasm'
     "Total Wasm $(($wasm | Measure-Object -Property Length -Sum).Sum) bytes"

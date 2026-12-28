@@ -29,7 +29,7 @@ var tips := {}
 var selected := "rock_face"
 var drafts := {}
 var language := OptionButton.new()
-var mono := SystemFont.new()
+var mono := FontVariation.new()
 var restore := Button.new()
 var library := ConfirmationDialog.new()
 var search := LineEdit.new()
@@ -462,7 +462,8 @@ func setup(root):
     code.add_theme_font_size_override("font_size", 15)
     code.add_theme_constant_override("line_spacing", 5)
     code.add_theme_color_override("font_color", TEXT)
-    mono.font_names = PackedStringArray(["Cascadia Mono", "Consolas"])
+    mono.base_font = load("res://fonts/JetBrainsMono-Regular.ttf")
+    mono.opentype_features = {"liga": 0, "calt": 0}
     code.add_theme_font_override("font",mono)
     var high := CodeHighlighter.new()
     high.number_color = Color("eaba83")

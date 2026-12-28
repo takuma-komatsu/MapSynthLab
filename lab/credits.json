@@ -65,6 +65,18 @@
       }
     },
     {
+      "name": "JetBrains Mono 2.304",
+      "license": "SIL OFL 1.1",
+      "summary": "Monospaced font for the Lua editor",
+      "links": {
+        "JetBrains Mono": "https://www.jetbrains.com/lp/mono/",
+        "Source code": "https://github.com/JetBrains/JetBrainsMono/tree/cd5227bd1f61dff3bbd6c814ceaf7ffd95e947d9"
+      },
+      "documents": {
+        "SIL OFL 1.1": "JetBrainsMono.txt"
+      }
+    },
+    {
       "name": ".NET 8.0.34",
       "license": "MIT",
       "summary": ".NET libraries and third-party notices",

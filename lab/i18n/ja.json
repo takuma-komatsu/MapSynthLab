@@ -181,6 +181,7 @@
     "Godot Engine and third-party libraries": "Godot Engine とサードパーティライブラリ",
     "C# to C++ compiler and runtime": "C# を C++ に変換するコンパイラとランタイム",
     "Lua interpreter for recipes": "レシピを実行する Lua インタープリター",
+    "Monospaced font for the Lua editor": "Lua エディター用の等幅フォント",
     ".NET libraries and third-party notices": ".NET ライブラリとサードパーティの表記",
     "Core library used by dn2cpp": "dn2cpp が使用する基本ライブラリ",
     "Garbage collector based on the Unity fork, modified by dn2cpp": "Unity フォークを dn2cpp が改変したガベージコレクター",
