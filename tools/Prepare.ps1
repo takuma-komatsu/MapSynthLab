@@ -1,7 +1,6 @@
 . "$PSScriptRoot/Environment.ps1"
 # Unmodified files from https://github.com/JetBrains/JetBrainsMono/releases/tag/v2.304
 Assert-LabHash 'browser/JetBrainsMono-Regular.woff2' 'a9cb1cd82332b23a47e3a1239d25d13c86d16c4220695e34b243effa999f45f2'
-Assert-LabHash 'browser/JetBrainsMono-Italic.woff2' 'cb6a1b246318ed3885d7dffa14a2609297fe80e9b8e500bea33b52fa312a36a4'
 Assert-LabHash 'lab/fonts/JetBrainsMono-Regular.ttf' 'a0bf60ef0f83c5ed4d7a75d45838548b1f6873372dfac88f71804491898d138f'
 Assert-LabHash 'lab/licenses/JetBrainsMono.txt' '30f0c136e3c88e422d0791acd97238870f9054a9729bc34cf2ff0d4ed8cac4ad'
 

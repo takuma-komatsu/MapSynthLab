@@ -143,13 +143,14 @@ await chromeTest(async ({send, until, evaluate, shot, resize, log, record, reque
   await ready(/rock_face seed=42 size=512/);
   assert(log.some(l=>l.includes('single-threaded, GDExtension support')));
   assert(log.some(l=>l.includes('WebGL 2.0') && l.includes('Compatibility')));
-  await until(()=>evaluate('getComputedStyle(document.querySelector("#syntax .comment")).fontStyle==="italic"'));
+  const fonts = await evaluate('document.fonts.ready.then(set=>[...set].map(f=>[f.family,f.style,f.weight,f.status]))');
+  assert.deepEqual(fonts,[['JetBrains Mono','normal','400','loaded']]);
   const editor = await evaluate(`(() => {
     const [code,syntax,comment] = ['#code','#syntax','#syntax .comment'].map(s=>document.querySelector(s));
     const metrics = el => {
       const s = getComputedStyle(el);
-      return Object.fromEntries(['fontFamily','fontSize','fontSizeAdjust','lineHeight','fontWeight','fontKerning',
-        'fontVariantLigatures','fontFeatureSettings','letterSpacing','tabSize','whiteSpace','paddingTop','paddingLeft']
+      return Object.fromEntries(['fontFamily','fontSize','fontSizeAdjust','lineHeight','fontWeight','fontStyle',
+        'fontSynthesis','fontKerning','fontVariantLigatures','fontFeatureSettings','letterSpacing','tabSize','whiteSpace']
         .map(key=>[key,s[key]]));
     };
     const widths = [];
@@ -163,9 +164,15 @@ await chromeTest(async ({send, until, evaluate, shot, resize, log, record, reque
       }
       probe.remove();
     }
-    return {input:metrics(code),overlay:metrics(syntax),widths};
+    const padding = [code,syntax].map(el=>getComputedStyle(el).padding);
+    return {input:metrics(code),overlay:metrics(syntax),comment:metrics(comment),padding,widths};
   })()`);
   assert.deepEqual(editor.input,editor.overlay);
+  assert.deepEqual(editor.input,editor.comment);
+  assert.equal(editor.padding[0],editor.padding[1]);
+  assert.equal(editor.input.fontStyle,'normal');
+  assert.equal(editor.input.fontWeight,'400');
+  assert.equal(editor.input.fontSynthesis,'none');
   assert.equal(editor.input.fontFamily,
     '"JetBrains Mono", Menlo, Monaco, "Cascadia Mono", Consolas, "Liberation Mono", "Courier New", monospace');
   assert.equal(editor.input.fontVariantLigatures,'none');
@@ -173,7 +180,7 @@ await chromeTest(async ({send, until, evaluate, shot, resize, log, record, reque
   assert.match(editor.input.fontFeatureSettings,/"liga" 0/);
   assert.equal(new Set(editor.widths).size,1);
   assert(Math.abs(editor.widths[0]-4*0.6*parseFloat(editor.input.fontSize))<0.1);
-  record('PASS editor input, overlay and italic advances '+JSON.stringify(editor));
+  record('PASS matching Regular metrics for input, overlay and comments '+JSON.stringify(editor));
   // Observe real UI transitions. A second rAF gives the browser a paint
   // opportunity after Ready, without assuming GPU completion.
   await evaluate(`{
@@ -661,8 +668,25 @@ return m:relief(0):roughness(0.5):bake(size)`);
     assert.deepEqual(result,[256,256,...rgba,true]);
     record('PASS controlled '+channels[i]+' all 65536 pixels RGBA '+rgba);
   }
-  const draft = original+'\n-- 下書き';
+  const comment = '-- Rock face / 岩肌 / 石材';
+  const draft = comment+'\n'+original;
   await replace('#code',draft);
+  // A fallback font can shift CJK glyphs even when ASCII advances match.
+  await evaluate('code.scrollTop=0; code.scrollLeft=0');
+  await until(()=>evaluate('syntax.scrollTop===0 && syntax.scrollLeft===0'));
+  const offset = comment.indexOf('石');
+  const glyph = await evaluate(`(() => {
+    const text = document.querySelector('#syntax .comment').firstChild;
+    const range = document.createRange();
+    range.setStart(text,${offset});
+    range.setEnd(text,${offset+1});
+    const r = range.getBoundingClientRect();
+    return {x:r.left+r.width*0.2,y:r.top+r.height/2};
+  })()`);
+  for (const type of ['mousePressed','mouseReleased'])
+    await send('Input.dispatchMouseEvent',{type,...glyph,button:'left',clickCount:1});
+  assert.deepEqual(await evaluate('[code.selectionStart,code.selectionEnd]'),[offset,offset]);
+  record('PASS caret at the highlighted CJK glyph in a mixed comment');
   await replace('#seed','87');
   await click('#sizes button:first-child');
   const startCount = bakes().length;
@@ -800,7 +824,7 @@ return m:relief(0):roughness(0.5):bake(size)`);
     files.add(r.url.slice(url.length));
   }
   for (const f of ['index.wasm','index.side.wasm','libdn2cpp.wasm','index.pck','index.js','lab.js','lab.css',
-    'JetBrainsMono-Regular.woff2','JetBrainsMono-Italic.woff2'])
+    'JetBrainsMono-Regular.woff2'])
     assert(files.has(f),f);
   assert(!log.some(l=>/^error |THROWN|FATAL|SCRIPT ERROR|RuntimeError|unreachable|aborted/i.test(l)));
   const timing = log.filter(l=>l.includes('LAB baked') || l.includes('LAB UI'));

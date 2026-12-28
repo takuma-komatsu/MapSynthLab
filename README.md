@@ -88,7 +88,9 @@ Open **Credits** in the footer to read licenses and notices offline. Select Godo
 
 [MapSynth-CSharp](https://github.com/takuma-komatsu/MapSynth-CSharp) is a C# port of [MapSynth](https://github.com/xirtus/Mapsynth) by xirtus. [Lua-CSharp](https://github.com/nuskey8/Lua-CSharp) runs the recipes, [Godot](https://godotengine.org/) renders the preview, and [dn2cpp](https://github.com/takuma-komatsu/dn2cpp) compiles C# for export.
 
-The Lua editor uses [JetBrains Mono](https://www.jetbrains.com/lp/mono/) under the [SIL Open Font License 1.1](lab/licenses/JetBrainsMono.txt). The Web build serves Regular and Italic WOFF2 locally. The desktop editor uses Regular TTF with system fallbacks for CJK. The files come unmodified from [JetBrainsMono-2.304.zip](https://github.com/JetBrains/JetBrainsMono/releases/tag/v2.304). [Build preparation](tools/Prepare.ps1) verifies their SHA-256 hashes. No font installation is needed.
+The Lua editor bundles [JetBrains Mono](https://www.jetbrains.com/lp/mono/) Regular as WOFF2 for the Web and TTF for desktop, with system fallbacks for CJK. Comments use color alone so the highlighted text stays aligned with the caret across scripts. No font installation is needed.
+
+The fonts and [SIL Open Font License 1.1](lab/licenses/JetBrainsMono.txt) come unmodified from [JetBrainsMono-2.304.zip](https://github.com/JetBrains/JetBrainsMono/releases/tag/v2.304). [Build preparation](tools/Prepare.ps1) verifies their SHA-256 hashes.
 
 ## License
 
